@@ -2,7 +2,7 @@
 
 # 🎮 Keymap and UI
 
-</div>
+
 
 ---
 
@@ -15,6 +15,7 @@
   <tr><td>KEY1 (Q)</td><td>Toggle view mode / extra action</td></tr>
   <tr><td>KEY3</td><td>Exit payloads / back in tools</td></tr>
 </table>
+</div>
 
 ---
 
