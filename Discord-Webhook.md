@@ -28,6 +28,9 @@ RaspyJack can post Nmap scan results to Discord as a file attachment.
   <li>Full scan output as a text attachment</li>
 </ul>
 
+
+
+You need to delete all the content of the file or it not gonna work.
 ---
 
 ## FAQ
