@@ -1,6 +1,6 @@
 <div align="center">
 
-# Other Features
+# ⚙️ Other Features
 
 </div>
 
@@ -33,7 +33,7 @@ Shows whether `discord_webhook.txt` is configured.
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: My color changes are gone after reboot.</strong><br/>A: Use <strong>Save config</strong> to write changes to `gui_conf.json`.</li>

@@ -1,6 +1,6 @@
 <div align="center">
 
-# MITM and Sniff
+# 🕵️ MITM and Sniff
 
 </div>
 
@@ -41,7 +41,7 @@ PCAP files are saved to:
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: Why does it say “No hosts found”?</strong><br/>A: The interface may not be connected to a LAN with other devices, or ARP scan is blocked.</li>

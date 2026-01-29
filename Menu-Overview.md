@@ -1,12 +1,12 @@
 <div align="center">
 
-# Menu Overview
+# 🧭 Menu Overview
 
 </div>
 
 ---
 
-## Main Menu
+## 🧭 Main Menu
 <ul>
   <li><strong>Scan Nmap</strong> → multiple scan profiles</li>
   <li><strong>Reverse Shell</strong> → default or remote reverse</li>
@@ -22,7 +22,7 @@
 
 ---
 
-## Submenus
+## 📂 Submenus
 <strong>Scan Nmap</strong>
 <ul>
   <li>Quick Scan</li>

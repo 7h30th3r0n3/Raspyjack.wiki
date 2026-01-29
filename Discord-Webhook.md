@@ -1,6 +1,6 @@
 <div align="center">
 
-# Discord Webhook
+# 💬 Discord Webhook
 
 </div>
 
@@ -30,7 +30,7 @@ RaspyJack can post Nmap scan results to Discord as a file attachment.
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: I don’t receive messages.</strong><br/>A: Check the webhook URL is correct and that the Pi has internet access.</li>

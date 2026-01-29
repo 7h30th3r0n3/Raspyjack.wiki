@@ -1,6 +1,6 @@
 <div align="center">
 
-# Responder
+# 🪪 Responder
 
 </div>
 
@@ -39,7 +39,7 @@ View them via **Read file → Responder**.
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: Why am I not seeing hashes?</strong><br/>A: Responder needs clients to make LLMNR/NBT-NS/MDNS requests. Try a lab environment with known test hosts.</li>

@@ -1,6 +1,6 @@
 <div align="center">
 
-# WiFi Manager
+# 📶 WiFi Manager
 
 </div>
 
@@ -60,7 +60,7 @@ Example profile:
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: WiFi manager says “WiFi not available”.</strong><br/>A: The WiFi system or dongle is not detected. Install dependencies and check `/sys/class/net` for wlan interfaces.</li>

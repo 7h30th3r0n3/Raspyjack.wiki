@@ -1,6 +1,6 @@
 <div align="center">
 
-# Reverse Shell
+# 🐚 Reverse Shell
 
 </div>
 
@@ -31,7 +31,7 @@ nc -lvnp 4444
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: The reverse shell doesn’t connect. Why?</strong><br/>A: Confirm the listener is running, the target IP is correct, and there is network reachability.</li>

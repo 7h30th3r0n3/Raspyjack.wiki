@@ -1,12 +1,12 @@
 <div align="center">
 
-# Keymap and UI
+# 🎮 Keymap and UI
 
 </div>
 
 ---
 
-## Keymap
+## 🎮 Keymap
 <table>
   <tr><th>Key</th><th>Action</th></tr>
   <tr><td>UP / DOWN</td><td>Navigate</td></tr>
@@ -18,7 +18,7 @@
 
 ---
 
-## View Modes
+## 🎨 View Modes
 RaspyJack provides three main menu layouts (press **KEY1** to cycle):
 
 <ul>

@@ -1,12 +1,12 @@
 <div align="center">
 
-# Installation
+# 🛠 Installation
 
 </div>
 
 ---
 
-## Part 1: Setup OS (Raspberry Pi Imager)
+## 🧱 Part 1: Setup OS (Raspberry Pi Imager)
 <em>These steps are copied from the original README, with the same images.</em>
 
 <div align="center">
@@ -61,7 +61,7 @@ ssh raspyjack@<IP>
 
 ---
 
-## Part 2: Install RaspyJack
+## 🛠 Part 2: Install RaspyJack
 Run as root (RaspyJack expects `/root/Raspyjack`).
 
 ```bash
@@ -80,7 +80,7 @@ Note: depending on how the repo is downloaded, the folder name can differ. Make 
 
 ---
 
-## Update
+## 🔄 Update
 ⚠️ Back up your loot before updating.
 
 ```bash
@@ -94,7 +94,7 @@ sudo reboot
 
 ---
 
-## Part 3: WiFi Attack Setup (Optional)
+## 📡 Part 3: WiFi Attack Setup (Optional)
 **WiFi attacks require a USB WiFi dongle (monitor mode).**
 
 1. Plug in USB WiFi dongle (see hardware requirements).

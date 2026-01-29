@@ -1,6 +1,6 @@
 <div align="center">
 
-# DNS Spoofing
+# 🧪 DNS Spoofing
 
 </div>
 
@@ -48,7 +48,7 @@ Captured data is stored in:
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: The phishing page doesn’t load on the victim.</strong><br/>A: Ensure the victim is on the same LAN, the interface is correct, and DNS spoofing is running. Also confirm port 80 is reachable.</li>

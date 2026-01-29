@@ -1,12 +1,12 @@
 <div align="center">
 
-# Payloads
+# 🧩 Payloads
 
 </div>
 
 ---
 
-## What Are Payloads?
+## 💡 What Are Payloads?
 Payloads are **standalone Python scripts** stored in `payloads/`. RaspyJack scans this folder at runtime and builds the **Payload** menu automatically.
 
 **Anyone can add a payload**:
@@ -16,7 +16,7 @@ Payloads are **standalone Python scripts** stored in `payloads/`. RaspyJack scan
 
 ---
 
-## How to Create Your Own (Step by Step)
+## 🧪 How to Create Your Own (Step by Step)
 <ol>
   <li>Copy <code>payloads/example_show_buttons.py</code> and rename it.</li>
   <li>Keep the <code>KEY3</code> exit behavior (clean return to RaspyJack).</li>
@@ -27,7 +27,7 @@ Payloads are **standalone Python scripts** stored in `payloads/`. RaspyJack scan
 
 ---
 
-## Minimal Template (Copy/Paste)
+## 🧰 Minimal Template (Copy/Paste)
 ```python
 #!/usr/bin/env python3
 import os, sys, time, signal
@@ -66,7 +66,7 @@ while running:
 
 ---
 
-## Built-in Payloads (Detailed)
+## 📋 Built-in Payloads (Detailed)
 <table>
   <tr><th>Payload</th><th>Description</th><th>Notes / Requirements</th></tr>
   <tr><td>Breakout.py</td><td>Classic Breakout arcade game for the LCD HAT.</td><td>Joystick + KEY1/KEY3</td></tr>
@@ -97,7 +97,7 @@ while running:
 
 ---
 
-## Payload Details (Usage + When + How)
+## 📌 Payload Details (Usage + When + How)
 
 ### Breakout.py
 <ul>
@@ -269,7 +269,7 @@ while running:
 
 ---
 
-## Dependencies (Common)
+## 📦 Dependencies (Common)
 Some payloads require extra packages or hardware:
 <ul>
   <li><code>python3-evdev</code> for keyboard input</li>
@@ -280,7 +280,7 @@ Some payloads require extra packages or hardware:
 
 ---
 
-## Payload FAQ
+## ❓ Payload FAQ
 <ul>
   <li><strong>Q: My payload doesn’t appear in the menu.</strong><br/>A: It must be a <code>.py</code> file inside <code>payloads/</code>. Restart the UI after adding it.</li>
   <li><strong>Q: How do I exit a payload safely?</strong><br/>A: Handle KEY3 and SIGTERM like the example payloads.</li>

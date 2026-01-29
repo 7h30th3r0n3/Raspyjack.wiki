@@ -1,6 +1,6 @@
 <div align="center">
 
-# Nmap Scan
+# 🛰️ Nmap Scan
 
 </div>
 
@@ -57,7 +57,7 @@ RaspyJack includes multiple Nmap profiles for fast reconnaissance. Results are s
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: Why does the scan show “No network”?</strong><br/>A: The selected interface has no IP. Connect ethernet or use WiFi Manager to connect a wlanX interface.</li>

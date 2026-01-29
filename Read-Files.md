@@ -1,6 +1,6 @@
 <div align="center">
 
-# Read Files (Loot Viewer)
+# 📂 Read Files (Loot Viewer)
 
 </div>
 
@@ -25,7 +25,7 @@ Open <strong>Read file</strong> in the menu and select a category. Use UP/DOWN t
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: I don’t see any files.</strong><br/>A: Run the corresponding feature first (Nmap/Responder/DNS spoof) to generate output.</li>

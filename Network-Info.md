@@ -1,6 +1,6 @@
 <div align="center">
 
-# Network Info
+# 🌐 Network Info
 
 </div>
 
@@ -28,7 +28,7 @@ Choose the interface, then scroll the info list. Use LEFT/KEY3 to exit.
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 <ul>
   <li><strong>Q: It shows “No IPv4”.</strong><br/>A: The interface is up but has no IP. Connect to a network or use WiFi Manager.</li>

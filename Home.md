@@ -1,8 +1,14 @@
 <div align="center">
 
-# RaspyJack Wiki
+# 📘 RaspyJack Wiki
 
 <img src="https://raw.githubusercontent.com/7h30th3r0n3/raspyjack/main/github-img/logo.jpg" width="260" />
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Raspberry%20Pi-red?style=flat-square&logo=raspberry-pi">
+  <img src="https://img.shields.io/badge/usage-educational%20only-blue?style=flat-square">
+  <img src="https://img.shields.io/badge/code-python3-yellow?style=flat-square&logo=python">
+</p>
 
 Small **offensive network toolkit** for Raspberry Pi + Waveshare 1.44" LCD HAT.
 
@@ -12,8 +18,14 @@ Small **offensive network toolkit** for Raspberry Pi + Waveshare 1.44" LCD HAT.
 
 ---
 
-## Introduction
+## 🧭 Introduction
 RaspyJack is a handheld UI that bundles common network testing actions (recon, credential capture, MITM, DNS spoofing, WiFi management) and a **dynamic payload system** so anyone can extend it with custom Python scripts.
+
+> ⚠️ <strong>For educational and authorized testing purposes only, always use responsibly and legally.</strong><br/>
+> RaspyJack is intended for cybersecurity professionals, researchers, penetration testers, and ethical hackers.<br/>
+> Any use on networks or systems without the explicit consent of the owner is illegal and strictly prohibited.<br/>
+> The author cannot be held responsible for any misuse or unlawful activity involving this project.<br/>
+> <strong>Full responsibility for any use of this tool rests solely with the user.</strong>
 
 ---
 
@@ -25,15 +37,87 @@ RaspyJack is a handheld UI that bundles common network testing actions (recon, c
 
 ---
 
-## Quick Links
-- [Installation](Installation)
-- [Hardware](Hardware)
-- [Keymap and UI](Keymap-and-UI)
-- [Menu Overview](Menu-Overview)
-- [Payloads](Payloads)
-- [File Structure](File-Structure)
+## 🔗 Quick Links
+- [🛠 Installation](Installation)
+- [🧱 Hardware](Hardware)
+- [🎮 Keymap and UI](Keymap-and-UI)
+- [🧭 Menu Overview](Menu-Overview)
+- [🧩 Payloads](Payloads)
+- [🗂 File Structure](File-Structure)
 
 ---
 
-## Community
-- Discord: Evil-M5 Discord (RaspyJack channel)
+## ✨ Features (from original README)
+<table>
+  <tr><th>Category</th><th>Built‑in actions</th></tr>
+  <tr><td><strong>Recon</strong></td><td>Multiple customizable Nmap scans</td></tr>
+  <tr><td><strong>Shells</strong></td><td>One‑click reverse shell with IP selection</td></tr>
+  <tr><td><strong>Creds capture</strong></td><td>Responder, ARP MITM + sniff, DNS‑spoof phishing</td></tr>
+  <tr><td><strong>Loot viewer</strong></td><td>Read Nmap / Responder / DNSSpoof logs on‑device</td></tr>
+  <tr><td><strong>File browser</strong></td><td>Lightweight text & image explorer</td></tr>
+  <tr><td><strong>System</strong></td><td>Theme editor, config save/restore, UI restart, shutdown</td></tr>
+  <tr><td><strong>Custom Script</strong></td><td>Custom Python payloads can be added</td></tr>
+  <tr><td><strong>WiFi Attacks</strong></td><td>Deauth attacks, interface management, USB dongle support</td></tr>
+  <tr><td><strong>Boot time</strong></td><td>On RPi 0W2: ~22 sec</td></tr>
+</table>
+
+---
+
+## 🧱 Hardware (Summary)
+See the full list with affiliate links here: [Hardware](Hardware)
+
+---
+
+## 📡 WiFi Attack Requirements (Summary)
+The onboard Raspberry Pi WiFi (Broadcom 43430) cannot be used for attacks. A USB dongle is required. Full list: [Hardware](Hardware)
+
+---
+
+## 🎮 Keymap
+See the full keymap and UI modes: [Keymap and UI](Keymap-and-UI)
+
+---
+
+## 🎨 View Modes
+RaspyJack has List, Grid and Carousel views. Full details: [Keymap and UI](Keymap-and-UI)
+
+---
+
+## 📡 Discord Webhook (Nmap)
+RaspyJack can send Nmap scan results to Discord as attachments. Details: [Discord Webhook](Discord-Webhook)
+
+---
+
+## 🗂 Layout (Project Tree)
+See the file structure: [File Structure](File-Structure)
+
+---
+
+## 🛡️ Disclaimer
+Educational & authorised testing only – use responsibly.
+
+---
+
+## 🙏 Acknowledgements
+- @dagnazty
+- @Hosseios
+- @m0usem0use
+
+---
+
+<div align="center">
+⚠️ NOTE WARNING ! Coffee, coke and lemonade can cause a DoS on the equipment if spilled on it. ⚠️ <br/>
+Due to multiple events during development I recommend to NEVER put any beverage around the project.<br/>
+Considering this note we are not liable for any mistake or misuse of this kind.
+</div>
+
+---
+
+## 👥 Community
+- Discord: <a href="https://discord.com/invite/qbwAJch25S">Join the Evil-M5 Discord</a>
+
+<div align="center">
+  <a href="https://discord.com/invite/qbwAJch25S">
+    <img src="https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e278299a53f5bf88615e90_Symbol.svg" width="75" alt="Join Discord" />
+  </a>
+</div>

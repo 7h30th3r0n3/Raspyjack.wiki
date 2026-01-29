@@ -1,12 +1,12 @@
 <div align="center">
 
-# Hardware
+# 🧱 Hardware
 
 </div>
 
 ---
 
-## Required Hardware
+## ✅ Required Hardware
 <table>
   <tr>
     <th>Item</th>
@@ -40,7 +40,7 @@
 
 ---
 
-## Other Hardware (Not Mandatory)
+## ➕ Other Hardware (Not Mandatory)
 <table>
   <tr>
     <th>Item</th>
@@ -63,7 +63,7 @@
 
 ---
 
-## WiFi Attack Requirements
+## 📡 WiFi Attack Requirements
 <strong>Important:</strong> The onboard Raspberry Pi WiFi (Broadcom 43430) cannot be used for WiFi attacks.
 
 <table>
