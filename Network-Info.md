@@ -29,16 +29,10 @@ Choose the interface, then scroll the info list. Use LEFT/KEY3 to exit.
 ---
 
 ## FAQ
-<strong>Q: It shows “No IPv4”.</strong><br/>
-A: The interface is up but has no IP. Connect to a network or use WiFi Manager.
 
-<strong>Q: RX/TX counters are 0.</strong><br/>
-A: No traffic has passed on that interface yet.
-
-<br/><br/>
-<strong>Q: It shows the wrong interface.</strong><br/>
-A: Use the interface selection menu and choose the one you want to inspect.
-
-<br/><br/>
-<strong>Q: “Link down” on Ethernet.</strong><br/>
-A: Check the cable and switch port, or use WiFi Manager instead.
+<ul>
+  <li><strong>Q: It shows “No IPv4”.</strong><br/>A: The interface is up but has no IP. Connect to a network or use WiFi Manager.</li>
+  <li><strong>Q: RX/TX counters are 0.</strong><br/>A: No traffic has passed on that interface yet.</li>
+  <li><strong>Q: It shows the wrong interface.</strong><br/>A: Use the interface selection menu and choose the one you want to inspect.</li>
+  <li><strong>Q: “Link down” on Ethernet.</strong><br/>A: Check the cable and switch port, or use WiFi Manager instead.</li>
+</ul>

@@ -61,20 +61,11 @@ Example profile:
 ---
 
 ## FAQ
-<strong>Q: WiFi manager says “WiFi not available”.</strong><br/>
-A: The WiFi system or dongle is not detected. Install dependencies and check `/sys/class/net` for wlan interfaces.
 
-<strong>Q: How do I force tools to use wlan1?</strong><br/>
-A: Use **Switch Interface** or the **Route Control** menu to set wlan1 as default.
-
-<br/><br/>
-<strong>Q: “No wireless interface found”.</strong><br/>
-A: Check <code>/sys/class/net</code> and ensure the dongle is detected (lsusb).
-
-<br/><br/>
-<strong>Q: Scan returns empty list.</strong><br/>
-A: Make sure the interface is up and not blocked by rfkill.
-
-<br/><br/>
-<strong>Q: “Device or resource busy”.</strong><br/>
-A: Another tool is using the interface (monitor mode, airodump, etc.).
+<ul>
+  <li><strong>Q: WiFi manager says “WiFi not available”.</strong><br/>A: The WiFi system or dongle is not detected. Install dependencies and check `/sys/class/net` for wlan interfaces.</li>
+  <li><strong>Q: How do I force tools to use wlan1?</strong><br/>A: Use **Switch Interface** or the **Route Control** menu to set wlan1 as default.</li>
+  <li><strong>Q: “No wireless interface found”.</strong><br/>A: Check <code>/sys/class/net</code> and ensure the dongle is detected (lsusb).</li>
+  <li><strong>Q: Scan returns empty list.</strong><br/>A: Make sure the interface is up and not blocked by rfkill.</li>
+  <li><strong>Q: “Device or resource busy”.</strong><br/>A: Another tool is using the interface (monitor mode, airodump, etc.).</li>
+</ul>

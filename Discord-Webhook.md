@@ -28,22 +28,13 @@ RaspyJack can post Nmap scan results to Discord as a file attachment.
   <li>Full scan output as a text attachment</li>
 </ul>
 
-
-
-You need to delete all the content of the file or it not gonna work.
 ---
 
 ## FAQ
-<strong>Q: I don’t receive messages.</strong><br/>
-A: Check the webhook URL is correct and that the Pi has internet access.
 
-<strong>Q: Are scans still saved locally?</strong><br/>
-A: Yes, scans are always saved in <code>loot/Nmap/</code>.
-
-<br/><br/>
-<strong>Q: “Webhook failed: 404/401”.</strong><br/>
-A: The URL is invalid or revoked. Generate a new webhook and update the file.
-
-<br/><br/>
-<strong>Q: I get timeouts.</strong><br/>
-A: Check DNS/internet connectivity on the Pi and firewall rules.
+<ul>
+  <li><strong>Q: I don’t receive messages.</strong><br/>A: Check the webhook URL is correct and that the Pi has internet access.</li>
+  <li><strong>Q: Are scans still saved locally?</strong><br/>A: Yes, scans are always saved in <code>loot/Nmap/</code>.</li>
+  <li><strong>Q: “Webhook failed: 404/401”.</strong><br/>A: The URL is invalid or revoked. Generate a new webhook and update the file.</li>
+  <li><strong>Q: I get timeouts.</strong><br/>A: Check DNS/internet connectivity on the Pi and firewall rules.</li>
+</ul>

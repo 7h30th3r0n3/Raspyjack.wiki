@@ -34,16 +34,10 @@ Shows whether `discord_webhook.txt` is configured.
 ---
 
 ## FAQ
-<strong>Q: My color changes are gone after reboot.</strong><br/>
-A: Use <strong>Save config</strong> to write changes to `gui_conf.json`.
 
-<strong>Q: Restart UI vs Shutdown?</strong><br/>
-A: Restart UI only restarts RaspyJack. Shutdown powers off the Pi.
-
-<br/><br/>
-<strong>Q: My images don’t show in Browse Images.</strong><br/>
-A: The explorer filters by extension; use common formats like png/jpg/bmp.
-
-<br/><br/>
-<strong>Q: Discord status shows “No webhook set”.</strong><br/>
-A: Add the URL to <code>discord_webhook.txt</code> and restart RaspyJack.
+<ul>
+  <li><strong>Q: My color changes are gone after reboot.</strong><br/>A: Use <strong>Save config</strong> to write changes to `gui_conf.json`.</li>
+  <li><strong>Q: Restart UI vs Shutdown?</strong><br/>A: Restart UI only restarts RaspyJack. Shutdown powers off the Pi.</li>
+  <li><strong>Q: My images don’t show in Browse Images.</strong><br/>A: The explorer filters by extension; use common formats like png/jpg/bmp.</li>
+  <li><strong>Q: Discord status shows “No webhook set”.</strong><br/>A: Add the URL to <code>discord_webhook.txt</code> and restart RaspyJack.</li>
+</ul>

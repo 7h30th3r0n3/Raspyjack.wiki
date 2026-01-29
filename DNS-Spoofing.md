@@ -49,20 +49,11 @@ Captured data is stored in:
 ---
 
 ## FAQ
-<strong>Q: The phishing page doesn’t load on the victim.</strong><br/>
-A: Ensure the victim is on the same LAN, the interface is correct, and DNS spoofing is running. Also confirm port 80 is reachable.
 
-<strong>Q: Can I customize a template?</strong><br/>
-A: Yes, edit the HTML/PHP files in the selected site folder.
-
-<br/><br/>
-<strong>Q: “php: Address already in use”.</strong><br/>
-A: Another PHP server is running. Stop it or reboot before starting again.
-
-<br/><br/>
-<strong>Q: Ettercap fails to start.</strong><br/>
-A: Ensure <code>ettercap-text-only</code> is installed and the interface is up.
-
-<br/><br/>
-<strong>Q: Captures folder stays empty.</strong><br/>
-A: The phishing page must receive form submissions; test with a lab client.
+<ul>
+  <li><strong>Q: The phishing page doesn’t load on the victim.</strong><br/>A: Ensure the victim is on the same LAN, the interface is correct, and DNS spoofing is running. Also confirm port 80 is reachable.</li>
+  <li><strong>Q: Can I customize a template?</strong><br/>A: Yes, edit the HTML/PHP files in the selected site folder.</li>
+  <li><strong>Q: “php: Address already in use”.</strong><br/>A: Another PHP server is running. Stop it or reboot before starting again.</li>
+  <li><strong>Q: Ettercap fails to start.</strong><br/>A: Ensure <code>ettercap-text-only</code> is installed and the interface is up.</li>
+  <li><strong>Q: Captures folder stays empty.</strong><br/>A: The phishing page must receive form submissions; test with a lab client.</li>
+</ul>

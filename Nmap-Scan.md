@@ -58,23 +58,12 @@ RaspyJack includes multiple Nmap profiles for fast reconnaissance. Results are s
 ---
 
 ## FAQ
-<strong>Q: Why does the scan show “No network”?</strong><br/>
-A: The selected interface has no IP. Connect ethernet or use WiFi Manager to connect a wlanX interface.
 
-<strong>Q: Can I change the scan profiles?</strong><br/>
-A: Yes, edit the `SCANS` dict in `raspyjack.py` and restart the UI.
-
-<strong>Q: Why is Discord empty?</strong><br/>
-A: Ensure `discord_webhook.txt` contains a valid URL and restart RaspyJack.
-
-<br/><br/>
-<strong>Q: I get “nmap: command not found”.</strong><br/>
-A: Run the installer or install manually: <code>sudo apt install nmap</code>.
-
-<br/><br/>
-<strong>Q: The scan takes forever or hangs.</strong><br/>
-A: Try a smaller subnet (/24) or use Ping Sweep to validate hosts first.
-
-<br/><br/>
-<strong>Q: “Failed to determine route” / “No route to host”.</strong><br/>
-A: Your interface has no default gateway. Use WiFi Manager or plug ethernet.
+<ul>
+  <li><strong>Q: Why does the scan show “No network”?</strong><br/>A: The selected interface has no IP. Connect ethernet or use WiFi Manager to connect a wlanX interface.</li>
+  <li><strong>Q: Can I change the scan profiles?</strong><br/>A: Yes, edit the `SCANS` dict in `raspyjack.py` and restart the UI.</li>
+  <li><strong>Q: Why is Discord empty?</strong><br/>A: Ensure `discord_webhook.txt` contains a valid URL and restart RaspyJack.</li>
+  <li><strong>Q: I get “nmap: command not found”.</strong><br/>A: Run the installer or install manually: <code>sudo apt install nmap</code>.</li>
+  <li><strong>Q: The scan takes forever or hangs.</strong><br/>A: Try a smaller subnet (/24) or use Ping Sweep to validate hosts first.</li>
+  <li><strong>Q: “Failed to determine route” / “No route to host”.</strong><br/>A: Your interface has no default gateway. Use WiFi Manager or plug ethernet.</li>
+</ul>

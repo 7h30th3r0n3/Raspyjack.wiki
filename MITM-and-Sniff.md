@@ -42,20 +42,11 @@ PCAP files are saved to:
 ---
 
 ## FAQ
-<strong>Q: Why does it say “No hosts found”?</strong><br/>
-A: The interface may not be connected to a LAN with other devices, or ARP scan is blocked.
 
-<strong>Q: How do I open the PCAP?</strong><br/>
-A: Copy the file to a PC and open it in Wireshark.
-
-<br/><br/>
-<strong>Q: “arp-scan: command not found”.</strong><br/>
-A: Install it with <code>sudo apt install arp-scan</code> or rerun the installer.
-
-<br/><br/>
-<strong>Q: No traffic in the capture.</strong><br/>
-A: Ensure IP forwarding is enabled and victims are actually sending traffic.
-
-<br/><br/>
-<strong>Q: “Device or resource busy” on interface.</strong><br/>
-A: Another tool is using the interface. Stop it or choose a different interface.
+<ul>
+  <li><strong>Q: Why does it say “No hosts found”?</strong><br/>A: The interface may not be connected to a LAN with other devices, or ARP scan is blocked.</li>
+  <li><strong>Q: How do I open the PCAP?</strong><br/>A: Copy the file to a PC and open it in Wireshark.</li>
+  <li><strong>Q: “arp-scan: command not found”.</strong><br/>A: Install it with <code>sudo apt install arp-scan</code> or rerun the installer.</li>
+  <li><strong>Q: No traffic in the capture.</strong><br/>A: Ensure IP forwarding is enabled and victims are actually sending traffic.</li>
+  <li><strong>Q: “Device or resource busy” on interface.</strong><br/>A: Another tool is using the interface. Stop it or choose a different interface.</li>
+</ul>
