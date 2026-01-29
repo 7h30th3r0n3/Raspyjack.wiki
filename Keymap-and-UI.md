@@ -15,11 +15,12 @@
   <tr><td>KEY1 (Q)</td><td>Toggle view mode / extra action</td></tr>
   <tr><td>KEY3</td><td>Exit payloads / back in tools</td></tr>
 </table>
-</div>
+
 
 ---
 
 ## 🎨 View Modes
+</div>
 RaspyJack provides three main menu layouts (press **KEY1** to cycle):
 
 <ul>
