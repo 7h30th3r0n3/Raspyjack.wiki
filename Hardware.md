@@ -24,7 +24,7 @@
     <td><strong>Waveshare 1.3" LCD HAT</strong> (240x240)</td>
     <td>SPI TFT ST7789 + joystick + 3 buttons (higher resolution)</td>
     <td>
-      <a href="#">Buy (affiliate link TODO)</a>
+      <a href="https://s.click.aliexpress.com/e/_c3j1Wy4N">Buy</a>
     </td>
   </tr>
   <tr>
