@@ -2,7 +2,7 @@
 
 # 🧩 Payloads
 
-**155 payloads across 13 categories**
+**158 payloads across 13 categories**
 
 </div>
 
@@ -24,10 +24,64 @@ Payloads are **standalone Python scripts** stored in `payloads/<category>/`. Ras
   <li>Copy <code>payloads/examples/_payload_template.py</code> and rename it.</li>
   <li>Place it in the appropriate category folder (e.g. <code>payloads/wifi/</code>).</li>
   <li>Keep the <code>KEY3</code> exit behavior (clean return to RaspyJack).</li>
-  <li>Draw on the LCD with <code>LCD_1in44</code> + PIL (Image/ImageDraw).</li>
+  <li>Use <code>ScaledDraw</code> and <code>scaled_font()</code> from <code>payloads/_display_helper</code> so your payload works on <b>both 128x128 and 240x240 screens</b>.</li>
   <li>Test manually: <code>python3 payloads/&lt;category&gt;/your_payload.py</code>.</li>
   <li>Restart RaspyJack to refresh the Payload menu.</li>
 </ol>
+
+---
+
+## 🖥️ Dual-Display Support
+
+RaspyJack supports two LCD screens from the same codebase:
+
+| Display | Chip | Resolution |
+|---------|------|------------|
+| 1.44" (original) | ST7735S | 128x128 |
+| 1.3" | ST7789 | 240x240 |
+
+The active screen is set in `gui_conf.json` under `DISPLAY.type`. To make your payload work on both screens, follow these rules:
+
+### For UI/tool payloads (status screens, info panels, menus)
+
+Use **`ScaledDraw`** instead of `ImageDraw.Draw`. Write all coordinates as if the screen is 128x128 — they will be automatically scaled to the actual resolution.
+
+```python
+from payloads._display_helper import ScaledDraw, scaled_font
+
+img = Image.new("RGB", (WIDTH, HEIGHT), "black")  # use actual LCD size
+d = ScaledDraw(img)           # drop-in replacement for ImageDraw.Draw
+font = scaled_font()          # readable font at any resolution
+
+d.text((4, 2), "Header", font=font, fill="white")        # 128-base coords
+d.rectangle((0, 0, 127, 13), fill="#111")                 # use 127, NOT WIDTH-1
+d.text((2, 117), "Footer text", font=font, fill="#888")   # use 117, NOT HEIGHT-11
+```
+
+> **Important:** In draw calls, always use **128-base values** (0-127). Never use `WIDTH` or `HEIGHT` in `d.text()`, `d.rectangle()`, etc. — `ScaledDraw` handles the scaling. Only use `WIDTH`/`HEIGHT` for `Image.new()` and `LCD.LCD_ShowImage()`.
+
+### For game payloads (pixel-precise logic, collision detection)
+
+Games mix drawing and logic coordinates. Use **regular `ImageDraw.Draw`**, render at 128x128 internally, then resize:
+
+```python
+_GAME_W, _GAME_H = 128, 128  # internal render resolution
+
+img = Image.new("RGB", (_GAME_W, _GAME_H), "black")
+d = ImageDraw.Draw(img)       # regular Draw, no scaling
+d.rectangle((0, 0, 127, 10), fill="green")
+
+# Resize to LCD before showing
+if _GAME_W != WIDTH or _GAME_H != HEIGHT:
+    img = img.resize((WIDTH, HEIGHT), Image.NEAREST)
+LCD.LCD_ShowImage(img, 0, 0)
+```
+
+### For mixed payloads (e.g. camera grid + overlays)
+
+When some coordinates are dynamic (calculated from `WIDTH`/`HEIGHT`) and others are 128-base:
+- Use `ImageDraw.Draw` (not `ScaledDraw`) for the dynamic parts
+- Use `ScaledDraw` for the 128-base overlay parts
 
 ---
 
@@ -40,6 +94,7 @@ sys.path.append(os.path.abspath(os.path.join(__file__, '..', '..', '..')))
 import RPi.GPIO as GPIO
 import LCD_1in44, LCD_Config
 from PIL import Image, ImageDraw, ImageFont
+from payloads._display_helper import ScaledDraw, scaled_font
 from payloads._input_helper import get_button
 
 PINS = {"UP": 6, "DOWN": 19, "LEFT": 5, "RIGHT": 26,
@@ -50,21 +105,60 @@ for pin in PINS.values():
 
 LCD = LCD_1in44.LCD()
 LCD.LCD_Init(LCD_1in44.SCAN_DIR_DFT)
+WIDTH, HEIGHT = LCD.width, LCD.height
+font = scaled_font()
 
 try:
     while True:
         btn = get_button(PINS, GPIO)
         if btn == "KEY3":
             break
-        img = Image.new("RGB", (128, 128), "black")
-        d = ImageDraw.Draw(img)
-        d.text((6, 6), "Hello Payload", font=ImageFont.load_default(), fill="#00FF00")
+        img = Image.new("RGB", (WIDTH, HEIGHT), "black")
+        d = ScaledDraw(img)
+        d.text((6, 6), "Hello Payload", font=font, fill="#00FF00")
         LCD.LCD_ShowImage(img, 0, 0)
         time.sleep(0.05)
 finally:
     LCD.LCD_Clear()
     GPIO.cleanup()
 ```
+
+---
+
+## 🎨 Adding Icons to Payloads
+
+Each payload and category can have a FontAwesome icon displayed in the menu. Icons are defined in `menu_icons.json` at the root of the project.
+
+### How to add an icon
+
+Edit `menu_icons.json` and add your payload name (with a leading space) in the `payloads` section:
+
+```json
+{
+    "payloads": {
+        " my_new_payload": "\uf002"
+    }
+}
+```
+
+### Finding icon codes
+
+Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icons. Click an icon, copy the Unicode value (e.g. `f002` for the search icon), and use it as `\uXXXX` in the JSON.
+
+> **Important:** Only use **FA Solid** icons (`fa-solid-900.ttf`). FA Brands icons (bluetooth, usb, discord, etc.) are in a separate font file and won't render.
+
+### File structure
+
+```json
+{
+    "main_menu":   { " Menu Item": "\uXXXX" },
+    "categories":  { " Category Name": "\uf07b" },
+    "payloads":    { " payload_name": "\uXXXX" }
+}
+```
+
+- **Categories** use the folder icon (`\uf07b`) by default
+- **Payloads** without an icon entry will display text only (no icon)
 
 ---
 
@@ -80,8 +174,8 @@ finally:
   <tr><td>📤 Exfiltration</td><td>9</td><td>Data exfil: HTTP, DNS, BLE, Discord, SMB, FTP, USB</td></tr>
   <tr><td>🥷 Evasion</td><td>6</td><td>Stealth: MAC spoof, log cleaning, fingerprint spoof</td></tr>
   <tr><td>🔗 Remote Access</td><td>6</td><td>Reverse shells, SSH tunnels, SOCKS proxy, port forward</td></tr>
-  <tr><td>🔍 Reconnaissance</td><td>27</td><td>Scanning, OSINT, passive recon, CCTV, device tracking</td></tr>
-  <tr><td>🛠️ Utilities</td><td>19</td><td>System tools, WiFi management, C2 dashboard, scheduler</td></tr>
+  <tr><td>🔍 Reconnaissance</td><td>28</td><td>Scanning, OSINT, passive recon, CCTV, device tracking</td></tr>
+  <tr><td>🛠️ Utilities</td><td>21</td><td>System tools, WiFi management, C2 dashboard, scheduler</td></tr>
   <tr><td>🔧 Hardware</td><td>5</td><td>GPIO, I2C, NFC, GPS, LED control</td></tr>
   <tr><td>🎮 Games</td><td>16</td><td>Pac-Man, Tetris, Snake, Asteroids, Connect 4, and more</td></tr>
   <tr><td>📝 Examples</td><td>1</td><td>Payload template and button demo</td></tr>
@@ -245,7 +339,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 🔍 Reconnaissance (27)
+## 🔍 Reconnaissance (28)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -257,7 +351,8 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>bt_scan_classic</td><td>Bluetooth Classic device discovery + SDP service enumeration</td><td>BT adapter</td></tr>
   <tr><td>cam_finder</td><td>Security camera detection by OUI filtering during WiFi scan</td><td>—</td></tr>
   <tr><td>cctv_scanner</td><td>8-stage CCTV camera discovery: port scan, fingerprint, default creds, stream detect</td><td>requests</td></tr>
-  <tr><td>cctv_viewer</td><td>Live MJPEG stream viewer on LCD 128x128 — switch between cameras</td><td>requests, cctv_live.txt</td></tr>
+  <tr><td>cctv_viewer</td><td>Live MJPEG stream viewer on LCD — switch between cameras, grid 2x2, zoom</td><td>requests, cctv_live.txt</td></tr>
+  <tr><td>rtsp_viewer</td><td>RTSP/MJPEG live stream viewer with grid 2x2, zoom, recording</td><td>requests</td></tr>
   <tr><td>cert_scanner</td><td>TLS certificate scanner — extract CN, SAN, issuer, detect internal hostname leaks</td><td>—</td></tr>
   <tr><td>device_scout</td><td>WiFi + BLE device scanner with anti-surveillance tracker detection</td><td>—</td></tr>
   <tr><td>dns_leaker</td><td>Passive DNS/NBNS traffic monitor for network service discovery</td><td>—</td></tr>
@@ -280,13 +375,14 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 🛠️ Utilities (19)
+## 🛠️ Utilities (21)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
   <tr><td>auto_update</td><td>Backup RaspyJack, git pull updates, restart services</td><td>Internet</td></tr>
   <tr><td>bt_keyboard_picker</td><td>Scan, pair, trust and connect Bluetooth keyboards</td><td>BT adapter</td></tr>
   <tr><td>c2_dashboard</td><td>C2 dashboard: running payloads, loot stats, network status, services</td><td>—</td></tr>
+  <tr><td>display_selector</td><td>Switch LCD screen type (ST7735 128x128 / ST7789 240x240) from device menu</td><td>—</td></tr>
   <tr><td>engagement_timer</td><td>Operation timer with phase tracking (Recon/Exploit/Persist/Exfil/Cleanup)</td><td>—</td></tr>
   <tr><td>fast_wifi_connect</td><td>Auto-connect to strongest saved WiFi network</td><td>—</td></tr>
   <tr><td>fast_wifi_switcher</td><td>Quick wlan0/wlan1 interface switching</td><td>—</td></tr>
@@ -302,6 +398,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>system_monitor</td><td>System resource monitor: CPU, RAM, temp, disk, uptime, network</td><td>—</td></tr>
   <tr><td>WanTest</td><td>WAN speed test (download/upload via Speedtest)</td><td>speedtest-cli</td></tr>
   <tr><td>webui</td><td>Display WebUI URL on LCD</td><td>—</td></tr>
+  <tr><td>wifi_dongle_installer</td><td>USB WiFi dongle driver installer (RTL8812AU, etc.)</td><td>Internet, USB dongle</td></tr>
   <tr><td>wifi_manager_payload</td><td>Launch full WiFi management LCD interface</td><td>—</td></tr>
 </table>
 

@@ -76,6 +76,12 @@ sudo ./install_raspyjack.sh
 sudo reboot
 ```
 
+The installer will ask which LCD screen you have:
+- **1) ST7735_128** — Waveshare 1.44" 128x128 (original)
+- **2) ST7789_240** — Waveshare 1.3" 240x240
+
+You can change the screen type later from the LCD menu: **Payload → Utilities → display_selector**
+
 Note: depending on how the repo is downloaded, the folder name can differ. Make sure the directory is `/root/Raspyjack`.
 
 ---
