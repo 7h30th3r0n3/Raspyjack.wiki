@@ -2,7 +2,7 @@
 
 # 🧩 Payloads
 
-**158 payloads across 13 categories**
+**168 payloads across 13 categories**
 
 </div>
 
@@ -168,16 +168,16 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
   <tr><th>Category</th><th>Count</th><th>Description</th></tr>
   <tr><td>📡 WiFi</td><td>13</td><td>WiFi attacks: deauth, evil twin, WPA capture, WPS, recon</td></tr>
   <tr><td>🌐 Network</td><td>30</td><td>L2-L4 network attacks: ARP, DHCP, VLAN, STP, DNS, MITM</td></tr>
-  <tr><td>🔑 Credentials</td><td>9</td><td>Credential harvesting, brute-force, cracking</td></tr>
+  <tr><td>🔑 Credentials</td><td>12</td><td>Credential harvesting, brute-force, cracking, Kerberoasting, PtH</td></tr>
   <tr><td>🔵 Bluetooth</td><td>7</td><td>BLE/BT scanning, spoofing, replay, spam, DoS</td></tr>
   <tr><td>🔌 USB</td><td>6</td><td>USB gadget attacks: HID injection, keylogger, MITM</td></tr>
   <tr><td>📤 Exfiltration</td><td>9</td><td>Data exfil: HTTP, DNS, BLE, Discord, SMB, FTP, USB</td></tr>
   <tr><td>🥷 Evasion</td><td>6</td><td>Stealth: MAC spoof, log cleaning, fingerprint spoof</td></tr>
-  <tr><td>🔗 Remote Access</td><td>6</td><td>Reverse shells, SSH tunnels, SOCKS proxy, port forward</td></tr>
-  <tr><td>🔍 Reconnaissance</td><td>28</td><td>Scanning, OSINT, passive recon, CCTV, device tracking</td></tr>
+  <tr><td>🔗 Remote Access</td><td>7</td><td>Reverse shells, SSH tunnels, SOCKS proxy, port forward, persistence</td></tr>
+  <tr><td>🔍 Reconnaissance</td><td>33</td><td>Scanning, OSINT, passive recon, CCTV, AD enum, BloodHound, VLAN map</td></tr>
   <tr><td>🛠️ Utilities</td><td>21</td><td>System tools, WiFi management, C2 dashboard, scheduler</td></tr>
   <tr><td>🔧 Hardware</td><td>5</td><td>GPIO, I2C, NFC, GPS, LED control</td></tr>
-  <tr><td>🎮 Games</td><td>16</td><td>Pac-Man, Tetris, Snake, Asteroids, Connect 4, and more</td></tr>
+  <tr><td>🎮 Games</td><td>17</td><td>Pac-Man, Tetris, Snake, Asteroids, Connect 4, Firewall Defense, and more</td></tr>
   <tr><td>📝 Examples</td><td>1</td><td>Payload template and button demo</td></tr>
 </table>
 
@@ -244,7 +244,7 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
 
 ---
 
-## 🔑 Credentials (9)
+## 🔑 Credentials (12)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -257,6 +257,9 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><td>ssh_bruteforce</td><td>SSH credential spray with built-in wordlist</td><td>sshpass</td></tr>
   <tr><td>telnet_grabber</td><td>Telnet banner grab + default credential testing (IoT/routers)</td><td>—</td></tr>
   <tr><td>wpa_cracker</td><td>WPA handshake (.cap) + PMKID cracker</td><td>aircrack-ng, john</td></tr>
+  <tr><td>default_creds_scanner</td><td>Multi-protocol default credential scanner (SSH/FTP/Telnet/HTTP/SNMP/MySQL)</td><td>sshpass, scapy</td></tr>
+  <tr><td>kerberoast</td><td>Kerberoasting + AS-REP Roasting via impacket</td><td>impacket</td></tr>
+  <tr><td>pass_the_hash</td><td>Pass-the-Hash with captured NTLM hashes, remote enum + exec</td><td>smbclient, impacket</td></tr>
 </table>
 
 ---
@@ -325,7 +328,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 🔗 Remote Access (6)
+## 🔗 Remote Access (7)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -333,13 +336,14 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>port_forwarder</td><td>TCP port forwarder with multiple forwarding rules</td><td>—</td></tr>
   <tr><td>reverse_shell_gen</td><td>Generate reverse shell one-liners (bash, Python, PS, PHP, Perl, nc) + HTTP server + listener</td><td>—</td></tr>
   <tr><td>reverse_ssh</td><td>Persistent reverse SSH tunnel with auto-reconnection</td><td>autossh</td></tr>
+  <tr><td>persistence_planter</td><td>Post-exploitation persistence (schtask/regkey/service/startup) + cleanup</td><td>impacket, smbclient</td></tr>
   <tr><td>shell</td><td>Interactive bash terminal on LCD via USB keyboard</td><td>python3-evdev</td></tr>
   <tr><td>tailscale_control</td><td>Tailscale VPN control and monitoring from LCD</td><td>Tailscale installed</td></tr>
 </table>
 
 ---
 
-## 🔍 Reconnaissance (28)
+## 🔍 Reconnaissance (33)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -370,6 +374,11 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>wall_of_flippers</td><td>Flipper Zero BLE threat detection and tracking</td><td>BT adapter</td></tr>
   <tr><td>wardriving</td><td>WiFi network discovery with GPS logging (JSON/CSV/KML export)</td><td>scapy, gpsd (optional)</td></tr>
   <tr><td>whois_lookup</td><td>WHOIS + reverse DNS for external IPs observed in traffic</td><td>—</td></tr>
+  <tr><td>smb_share_crawler</td><td>Enumerate SMB shares, crawl files, detect sensitive configs/passwords</td><td>smbclient</td></tr>
+  <tr><td>eternalblue_checker</td><td>MS17-010 (EternalBlue) vulnerability detection (no exploit)</td><td>—</td></tr>
+  <tr><td>vlan_map</td><td>VLAN discovery via CDP/LLDP/DTP sniffing + active VLAN hopping</td><td>scapy</td></tr>
+  <tr><td>ldap_dumper</td><td>Full AD LDAP dump: users, groups, computers, GPOs, trusts, SPNs</td><td>ldapsearch</td></tr>
+  <tr><td>bloodhound_collector</td><td>BloodHound data collector (bloodhound-python or ldapsearch fallback)</td><td>bloodhound-python (optional)</td></tr>
   <tr><td>wifi_client_map</td><td>Passive WiFi client-to-AP association mapper</td><td>USB WiFi dongle</td></tr>
 </table>
 
@@ -417,7 +426,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 🎮 Games (16)
+## 🎮 Games (17)
 
 All games use the D-pad for movement, OK to start/action, KEY1 to restart, KEY3 to exit.
 
@@ -438,6 +447,7 @@ All games use the D-pad for movement, OK to start/action, KEY1 to restart, KEY3 
   <tr><td>game_space_invaders</td><td>Space Invaders with shields, 4 rows of aliens</td></tr>
   <tr><td>game_tetris</td><td>Tetris with rotate, move, hard drop</td></tr>
   <tr><td>game_tictactoe</td><td>Tic-Tac-Toe vs unbeatable minimax AI</td></tr>
+  <tr><td>game_firewall_defense</td><td>Tower defense: protect your server from malicious packets (virus, worm, trojan, DDoS, rootkit)</td></tr>
   <tr><td>conways_game_of_life</td><td>Conway's Game of Life cellular automaton</td></tr>
 </table>
 
@@ -2077,7 +2087,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 
 ---
 
-### 🎮 Games (16)
+### 🎮 Games (17)
 
 > All games: **D-pad** = move, **OK** = action, **KEY1** = restart, **KEY3** = exit
 
