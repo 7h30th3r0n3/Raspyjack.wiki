@@ -50,14 +50,15 @@ RaspyJack is a handheld UI that bundles common network testing actions (recon, c
 ## ✨ Features (from original README)
 <table>
   <tr><th>Category</th><th>Built‑in actions</th></tr>
-  <tr><td><strong>Recon</strong></td><td>Multiple customizable Nmap scans</td></tr>
-  <tr><td><strong>Shells</strong></td><td>One‑click reverse shell with IP selection</td></tr>
-  <tr><td><strong>Creds capture</strong></td><td>Responder, ARP MITM + sniff, DNS‑spoof phishing</td></tr>
-  <tr><td><strong>Loot viewer</strong></td><td>Read Nmap / Responder / DNSSpoof logs on‑device</td></tr>
-  <tr><td><strong>File browser</strong></td><td>Lightweight text & image explorer</td></tr>
-  <tr><td><strong>System</strong></td><td>Theme editor, config save/restore, UI restart, shutdown</td></tr>
-  <tr><td><strong>Custom Script</strong></td><td>Custom Python payloads can be added</td></tr>
-  <tr><td><strong>WiFi Attacks</strong></td><td>Deauth attacks, interface management, USB dongle support</td></tr>
+  <tr><td><strong>Recon</strong></td><td>Nmap, Shodan, OSINT, AP/client stats, flock detection, Norse recon suite</td></tr>
+  <tr><td><strong>Shells</strong></td><td>Reverse shell, Discord C2, HTTPS stealth shell, DuckyScript generator</td></tr>
+  <tr><td><strong>Creds capture</strong></td><td>Responder, ARP MITM, DNS‑spoof, handshake hunter with auto-upload</td></tr>
+  <tr><td><strong>Evil Portal</strong></td><td>Portal lifecycle manager, whitelist portal, captive portal templates</td></tr>
+  <tr><td><strong>Loot viewer</strong></td><td>Loot browser with log filtering, hackstats dashboard, export tools</td></tr>
+  <tr><td><strong>Utilities</strong></td><td>Weather, IRC, morse, translator, alarm, package installer, favorites</td></tr>
+  <tr><td><strong>WiFi Attacks</strong></td><td>Deauth, evil twin (quick clone), event triggers, chaos SSID flood</td></tr>
+  <tr><td><strong>Games</strong></td><td>25 games: Pac-Man, Tetris, Tron, LLM adventure, labyrinth, war, and more</td></tr>
+  <tr><td><strong>Payloads</strong></td><td><strong>226 payloads</strong> across 13 categories</td></tr>
   <tr><td><strong>Boot time</strong></td><td>On RPi 0W2: ~22 sec</td></tr>
 </table>
 

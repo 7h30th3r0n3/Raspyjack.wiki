@@ -2,7 +2,7 @@
 
 # 🧩 Payloads
 
-**168 payloads across 13 categories**
+**226 payloads across 13 categories**
 
 </div>
 
@@ -166,39 +166,41 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
 
 <table align="center">
   <tr><th>Category</th><th>Count</th><th>Description</th></tr>
-  <tr><td>📡 WiFi</td><td>13</td><td>WiFi attacks: deauth, evil twin, WPA capture, WPS, recon</td></tr>
-  <tr><td>🌐 Network</td><td>30</td><td>L2-L4 network attacks: ARP, DHCP, VLAN, STP, DNS, MITM</td></tr>
+  <tr><td>📡 WiFi</td><td>15</td><td>WiFi attacks, evil portal manager, event triggers, deauth, WPA capture, WPS</td></tr>
+  <tr><td>🌐 Network</td><td>34</td><td>L2-L4 attacks, firewall switcher, antenna diagnostics, goodportal, printer prank</td></tr>
   <tr><td>🔑 Credentials</td><td>12</td><td>Credential harvesting, brute-force, cracking, Kerberoasting, PtH</td></tr>
   <tr><td>🔵 Bluetooth</td><td>7</td><td>BLE/BT scanning, spoofing, replay, spam, DoS</td></tr>
   <tr><td>🔌 USB</td><td>6</td><td>USB gadget attacks: HID injection, keylogger, MITM</td></tr>
-  <tr><td>📤 Exfiltration</td><td>9</td><td>Data exfil: HTTP, DNS, BLE, Discord, SMB, FTP, USB</td></tr>
+  <tr><td>📤 Exfiltration</td><td>11</td><td>Data exfil: HTTP, DNS, BLE, Discord, SMB, FTP, USB, Dropbox, DuckyScript</td></tr>
   <tr><td>🥷 Evasion</td><td>6</td><td>Stealth: MAC spoof, log cleaning, fingerprint spoof</td></tr>
-  <tr><td>🔗 Remote Access</td><td>7</td><td>Reverse shells, SSH tunnels, SOCKS proxy, port forward, persistence</td></tr>
-  <tr><td>🔍 Reconnaissance</td><td>33</td><td>Scanning, OSINT, passive recon, CCTV, AD enum, BloodHound, VLAN map</td></tr>
-  <tr><td>🛠️ Utilities</td><td>21</td><td>System tools, WiFi management, C2 dashboard, scheduler</td></tr>
-  <tr><td>🔧 Hardware</td><td>5</td><td>GPIO, I2C, NFC, GPS, LED control</td></tr>
-  <tr><td>🎮 Games</td><td>17</td><td>Pac-Man, Tetris, Snake, Asteroids, Connect 4, Firewall Defense, and more</td></tr>
+  <tr><td>🔗 Remote Access</td><td>9</td><td>Reverse shells, SSH tunnels, SOCKS proxy, Discord C2, HTTPS stealth shell</td></tr>
+  <tr><td>🔍 Reconnaissance</td><td>46</td><td>Scanning, OSINT, Shodan, AP/client stats, flock detection, Norse recon suite</td></tr>
+  <tr><td>🛠️ Utilities</td><td>47</td><td>Net tools, weather, IRC, morse, translator, hackstats, favorites, and more</td></tr>
+  <tr><td>🔧 Hardware</td><td>7</td><td>GPIO, I2C, NFC, GPS, LED, LTE modem, mobile GPS</td></tr>
+  <tr><td>🎮 Games</td><td>25</td><td>Pac-Man, Tetris, Snake, Tron, LLM adventure, labyrinth, puzzle, war, and more</td></tr>
   <tr><td>📝 Examples</td><td>1</td><td>Payload template and button demo</td></tr>
 </table>
 
 ---
 
-## 📡 WiFi (13)
+## 📡 WiFi (15)
 
 All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. Alfa AWUS036ACH). The onboard wlan0 is reserved for the WebUI.
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
-  <tr><td>captive_portal</td><td>Advanced captive portal with template selection from DNSSpoof/sites/</td><td>hostapd, dnsmasq-base</td></tr>
+  <tr><td>captive_portal</td><td>Advanced captive portal with template selection, lifecycle status indicator</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>deauth</td><td>Multi-target WiFi deauthentication attack</td><td>aircrack-ng</td></tr>
-  <tr><td>evil_twin</td><td>Clone a target AP and serve a credential-harvesting captive portal</td><td>hostapd, dnsmasq-base</td></tr>
-  <tr><td>handshake_hunter</td><td>Capture WPA2 4-way handshakes via targeted deauth</td><td>scapy, aircrack-ng</td></tr>
+  <tr><td>evil_portal_manager</td><td>Portal lifecycle manager: start/stop/restart, select portal page, manage whitelist, view captured creds</td><td>dnsmasq-base</td></tr>
+  <tr><td>evil_twin</td><td>Clone a target AP with quick-clone mode (LEFT = 1-click clone)</td><td>hostapd, dnsmasq-base</td></tr>
+  <tr><td>event_triggers</td><td>Event monitoring system: deauth flood detection, client connect alerts, MAC triggers, auth capture alerts</td><td>tcpdump</td></tr>
+  <tr><td>handshake_hunter</td><td>WPA2 handshake capture with dedup, visual flash alert, optional Hashtopolis auto-upload</td><td>scapy, aircrack-ng</td></tr>
   <tr><td>karma_ap</td><td>Monitor probe requests, launch rogue AP using most-probed SSID</td><td>hostapd, dnsmasq-base, tcpdump</td></tr>
   <tr><td>pmkid_grab</td><td>Capture PMKID hashes from WPA2 APs (no client needed)</td><td>scapy, aircrack-ng</td></tr>
-  <tr><td>ssid_pool</td><td>Broadcast multiple fake SSIDs via beacon injection (PineAP-style)</td><td>scapy</td></tr>
+  <tr><td>ssid_pool</td><td>Broadcast fake SSIDs + chaos mode (mdk3/mdk4 beacon flood with 50 funny SSIDs)</td><td>scapy, mdk4 (optional)</td></tr>
   <tr><td>wifi_alert</td><td>Airspace monitor — alert when target MAC/SSID appears or disappears</td><td>scapy, requests</td></tr>
   <tr><td>wifi_handshake_auto</td><td>Automatic continuous handshake capture with optional deauth assist</td><td>scapy</td></tr>
-  <tr><td>wifi_probe_dump</td><td>Passive WiFi probe request logger (device history tracking)</td><td>—</td></tr>
+  <tr><td>wifi_probe_dump</td><td>Passive probe logger + Top N SSIDs view + device detail drill-down</td><td>—</td></tr>
   <tr><td>wifi_survey</td><td>Live WiFi recon dashboard: APs, clients, channels, signal</td><td>scapy</td></tr>
   <tr><td>wpa_enterprise_evil</td><td>WPA-Enterprise evil twin with built-in fake RADIUS server</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>wps_pixie</td><td>WPS Pixie Dust + online PIN brute-force</td><td>reaver</td></tr>
@@ -206,10 +208,11 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
 
 ---
 
-## 🌐 Network (30)
+## 🌐 Network (34)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
+  <tr><td>antenna_check</td><td>WiFi antenna diagnostics: driver, bands, channels, modes, signal test</td><td>—</td></tr>
   <tr><td>arp_dos</td><td>CAM table overflow — force switch into hub mode for passive sniffing</td><td>—</td></tr>
   <tr><td>arp_mitm</td><td>Dedicated ARP MITM with IP forwarding, DNS intercept, connection logging</td><td>—</td></tr>
   <tr><td>cdp_spoof</td><td>CDP/LLDP spoofing to impersonate a Cisco switch or VoIP phone</td><td>—</td></tr>
@@ -239,6 +242,9 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><td>traffic_analyzer</td><td>Real-time traffic dashboard: bandwidth, protocols, top connections, DNS</td><td>—</td></tr>
   <tr><td>trunk_dump</td><td>DTP trunk negotiation + multi-VLAN traffic dump</td><td>—</td></tr>
   <tr><td>vlan_hopper</td><td>VLAN hopping via 802.1Q double-tagging and DTP spoofing</td><td>—</td></tr>
+  <tr><td>firewall_switcher</td><td>Quick iptables preset switcher: OPEN, STEALTH, BLOCK-ALL, CUSTOM</td><td>—</td></tr>
+  <tr><td>goodportal</td><td>Whitelist portal: DNS redirect with MAC-based whitelist, whitelisted MACs get full internet</td><td>dnsmasq</td></tr>
+  <tr><td>paper_pusher</td><td>Network printer prank: discover printers via nmap, send text via JetDirect port 9100</td><td>nmap</td></tr>
   <tr><td>wpad_proxy</td><td>WPAD proxy injection + transparent HTTP proxy logging URLs/credentials</td><td>dnsmasq-base</td></tr>
 </table>
 
@@ -297,7 +303,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 📤 Exfiltration (9)
+## 📤 Exfiltration (11)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -309,7 +315,9 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>exfil_usb</td><td>Auto-copy loot to USB drive on insertion</td><td>pyudev</td></tr>
   <tr><td>exfiltrate_discord</td><td>Zip loot + Responder logs and upload to Discord webhook</td><td>Discord webhook URL</td></tr>
   <tr><td>http_exfil</td><td>HTTP/HTTPS chunked POST exfiltration to configurable server</td><td>Edit config/http_exfil/config.json</td></tr>
+  <tr><td>dropbox_upload</td><td>Upload loot to Dropbox via API v2 (OAuth2 token, chunked upload for large files)</td><td>Dropbox API token</td></tr>
   <tr><td>icmp_tunnel</td><td>ICMP covert channel — encode data in echo request payloads</td><td>Target IP</td></tr>
+  <tr><td>reverse_ducky</td><td>DuckyScript reverse shell generator for Windows/Linux/Mac targets</td><td>—</td></tr>
 </table>
 
 ---
@@ -328,28 +336,31 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 🔗 Remote Access (7)
+## 🔗 Remote Access (9)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
+  <tr><td>pagecord</td><td>Bi-directional Discord C2 bot: exec commands, upload/download files, send status, screenshots</td><td>Discord bot token</td></tr>
   <tr><td>pivot_proxy</td><td>SOCKS5 proxy for network pivoting (accessible via Tailscale)</td><td>—</td></tr>
   <tr><td>port_forwarder</td><td>TCP port forwarder with multiple forwarding rules</td><td>—</td></tr>
   <tr><td>reverse_shell_gen</td><td>Generate reverse shell one-liners (bash, Python, PS, PHP, Perl, nc) + HTTP server + listener</td><td>—</td></tr>
   <tr><td>reverse_ssh</td><td>Persistent reverse SSH tunnel with auto-reconnection</td><td>autossh</td></tr>
   <tr><td>persistence_planter</td><td>Post-exploitation persistence (schtask/regkey/service/startup) + cleanup</td><td>impacket, smbclient</td></tr>
   <tr><td>shell</td><td>Interactive bash terminal on LCD via USB keyboard</td><td>python3-evdev</td></tr>
+  <tr><td>stealthlink</td><td>HTTPS stealth reverse shell with keepalive polling and exponential backoff</td><td>HTTPS server</td></tr>
   <tr><td>tailscale_control</td><td>Tailscale VPN control and monitoring from LCD</td><td>Tailscale installed</td></tr>
 </table>
 
 ---
 
-## 🔍 Reconnaissance (33)
+## 🔍 Reconnaissance (46)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
   <tr><td>ad_recon</td><td>Active Directory LDAP enumeration (users, groups, computers, GPOs)</td><td>Network access to DC</td></tr>
   <tr><td>analyzer</td><td>Real-time RF spectrum analyzer with channel filters</td><td>—</td></tr>
-  <tr><td>arp_scan_stealth</td><td>Slow, stealthy ARP scanner with randomized timing and MAC spoofing</td><td>—</td></tr>
+  <tr><td>ap_hackstats</td><td>AP statistics dashboard: clients, data, power, channel (via airodump-ng)</td><td>aircrack-ng</td></tr>
+  <tr><td>arp_scan_stealth</td><td>Stealthy ARP scanner + ARP table display with color-coded states</td><td>—</td></tr>
   <tr><td>autoNmapScan</td><td>On-demand or periodic Nmap scans with LCD display</td><td>nmap</td></tr>
   <tr><td>auto_recon</td><td>Plug-and-pwn: automatic ARP scan + nmap + Discord exfil (zero interaction)</td><td>Discord webhook (optional)</td></tr>
   <tr><td>bt_scan_classic</td><td>Bluetooth Classic device discovery + SDP service enumeration</td><td>BT adapter</td></tr>
@@ -361,7 +372,13 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>device_scout</td><td>WiFi + BLE device scanner with anti-surveillance tracker detection</td><td>—</td></tr>
   <tr><td>dns_leaker</td><td>Passive DNS/NBNS traffic monitor for network service discovery</td><td>—</td></tr>
   <tr><td>gatt_enum</td><td>BLE GATT service and characteristic enumerator</td><td>BT adapter, gatttool</td></tr>
-  <tr><td>honeypot</td><td>Low-interaction multi-port TCP honeypot with JSONL logging</td><td>—</td></tr>
+  <tr><td>client_hackstats</td><td>Client WiFi statistics: probes, associations, packets, OUI vendor lookup</td><td>aircrack-ng</td></tr>
+  <tr><td>curly</td><td>Interactive HTTP probe: GET/POST/HEAD/OPTIONS, color-coded status, scrollable response</td><td>curl</td></tr>
+  <tr><td>ethernet_recon</td><td>Ethernet interface recon: host discovery, nmap scan on found hosts</td><td>arp-scan, nmap</td></tr>
+  <tr><td>examine_ap</td><td>Detailed AP examination: band, clients, encryption, cipher, signal, beacons</td><td>aircrack-ng</td></tr>
+  <tr><td>flock_detect</td><td>Device flock detector: find groups of devices moving together via probe correlation</td><td>tcpdump</td></tr>
+  <tr><td>handshake_quality</td><td>WPA handshake quality checker: GOOD/PARTIAL/BAD rating for .cap files</td><td>aircrack-ng, tcpdump</td></tr>
+  <tr><td>honeypot</td><td>Multi-port TCP honeypot + rogue AP detection (evil twin and corporate suspects)</td><td>—</td></tr>
   <tr><td>mac_lookup</td><td>MAC address OUI vendor lookup (auto-downloads IEEE database)</td><td>Internet (first run)</td></tr>
   <tr><td>navarro</td><td>Username OSINT checker across 25+ platforms</td><td>—</td></tr>
   <tr><td>network_mapper</td><td>Visual network topology map rendered on LCD</td><td>—</td></tr>
@@ -379,41 +396,72 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>vlan_map</td><td>VLAN discovery via CDP/LLDP/DTP sniffing + active VLAN hopping</td><td>scapy</td></tr>
   <tr><td>ldap_dumper</td><td>Full AD LDAP dump: users, groups, computers, GPOs, trusts, SPNs</td><td>ldapsearch</td></tr>
   <tr><td>bloodhound_collector</td><td>BloodHound data collector (bloodhound-python or ldapsearch fallback)</td><td>bloodhound-python (optional)</td></tr>
-  <tr><td>wifi_client_map</td><td>Passive WiFi client-to-AP association mapper</td><td>USB WiFi dongle</td></tr>
+  <tr><td>jelly_sentinel</td><td>Passive traffic sentinel: packet stats, top talkers, protocol distribution</td><td>tcpdump</td></tr>
+  <tr><td>norse_recon</td><td>Multi-tab recon suite: WiFi + BLE + Network in unified dashboard</td><td>—</td></tr>
+  <tr><td>osint_username</td><td>Username OSINT checker across 30+ sites (GitHub, X, Instagram, Reddit...)</td><td>—</td></tr>
+  <tr><td>shodan_query</td><td>Shodan InternetDB query (free, no API key): ports, vulns, CPEs, hostnames</td><td>—</td></tr>
+  <tr><td>trig_mac</td><td>MAC address trigger: alert when specific MAC appears on network</td><td>—</td></tr>
+  <tr><td>wifi_client_map</td><td>Passive WiFi client-to-AP mapper + OUI vendor lookup + event logging</td><td>USB WiFi dongle</td></tr>
 </table>
 
 ---
 
-## 🛠️ Utilities (21)
+## 🛠️ Utilities (47)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
+  <tr><td>alarm_clock</td><td>Programmable alarm clock with 12h/24h display and visual alert</td><td>—</td></tr>
   <tr><td>auto_update</td><td>Backup RaspyJack, git pull updates, restart services</td><td>Internet</td></tr>
+  <tr><td>button_combo</td><td>Configurable button combo to action mapping (e.g. KEY1+KEY2 = screenshot)</td><td>—</td></tr>
+  <tr><td>client_access_mgr</td><td>MAC whitelist/blacklist for captive portal access control via iptables</td><td>—</td></tr>
   <tr><td>bt_keyboard_picker</td><td>Scan, pair, trust and connect Bluetooth keyboards</td><td>BT adapter</td></tr>
   <tr><td>c2_dashboard</td><td>C2 dashboard: running payloads, loot stats, network status, services</td><td>—</td></tr>
+  <tr><td>display_image</td><td>LCD image viewer: browse filesystem, display images with fit/fill/stretch modes</td><td>—</td></tr>
   <tr><td>display_selector</td><td>Switch LCD screen type (ST7735 128x128 / ST7789 240x240) from device menu</td><td>—</td></tr>
   <tr><td>engagement_timer</td><td>Operation timer with phase tracking (Recon/Exploit/Persist/Exfil/Cleanup)</td><td>—</td></tr>
-  <tr><td>fast_wifi_connect</td><td>Auto-connect to strongest saved WiFi network</td><td>—</td></tr>
+  <tr><td>favorites_manager</td><td>Payload favorites: browse, toggle favorites, quick launch from favorites list</td><td>—</td></tr>
+  <tr><td>fast_wifi_connect</td><td>Auto-connect to strongest saved WiFi + host discovery after connection</td><td>—</td></tr>
   <tr><td>fast_wifi_switcher</td><td>Quick wlan0/wlan1 interface switching</td><td>—</td></tr>
+  <tr><td>gv_alerts</td><td>Webhook notification alerts: monitor loot dir, send via Discord/Slack/generic webhook</td><td>Webhook URL</td></tr>
+  <tr><td>hackstats_dashboard</td><td>Attack statistics dashboard: handshakes, creds, scans, hosts, timeline</td><td>—</td></tr>
+  <tr><td>handshake_sanitiser</td><td>Clean .cap/.pcap files: strip non-EAPOL frames via tshark</td><td>tshark</td></tr>
+  <tr><td>hashtopolis_upload</td><td>Upload hashes to Hashtopolis server via REST API</td><td>Hashtopolis server</td></tr>
+  <tr><td>hccapx_converter</td><td>Convert .cap to .hc22000 for Hashcat (hcxpcapngtool or cap2hccapx)</td><td>hcxpcapngtool</td></tr>
+  <tr><td>icmp_alert</td><td>Alert on incoming ICMP ping requests with source IP tracking</td><td>tcpdump</td></tr>
+  <tr><td>irc_chat</td><td>Minimal IRC client with channel switching and message input</td><td>—</td></tr>
   <tr><td>interface_status</td><td>Live eth0/eth1 link and traffic status display</td><td>—</td></tr>
   <tr><td>keyboard_tester</td><td>Display USB keyboard key presses on LCD</td><td>python3-evdev</td></tr>
   <tr><td>LanTest</td><td>LAN throughput measurement via iperf3</td><td>iperf3</td></tr>
   <tr><td>latency</td><td>TCP RTT and jitter monitor with rolling graph</td><td>—</td></tr>
-  <tr><td>loot_browser</td><td>Browse loot/ directory on LCD with file preview</td><td>—</td></tr>
-  <tr><td>notification_center</td><td>Notification aggregator from all payloads with Discord push</td><td>—</td></tr>
+  <tr><td>loot_browser</td><td>Browse loot/ on LCD with file preview + log viewer with keyword filtering</td><td>—</td></tr>
+  <tr><td>morse_code</td><td>Morse encoder/decoder with visual dots/dashes and interactive decode mode</td><td>—</td></tr>
+  <tr><td>net_tools</td><td>7-in-1 network tools: ping, traceroute, mtr, nslookup, netstat, route, arp table</td><td>—</td></tr>
+  <tr><td>news_reader</td><td>RSS feed reader: TheHackersNews, BleepingComputer, KrebsOnSecurity</td><td>Internet</td></tr>
+  <tr><td>notification_center</td><td>Multi-channel push notifications: Discord, Slack, HTTP POST webhooks</td><td>—</td></tr>
+  <tr><td>package_installer</td><td>Interactive apt/pip package installer from LCD menu</td><td>—</td></tr>
   <tr><td>packet_replay</td><td>Replay .pcap files from loot with timing control</td><td>scapy</td></tr>
+  <tr><td>password_generator</td><td>Crypto-safe password generator: configurable length, character sets, save to loot</td><td>—</td></tr>
   <tr><td>payload_scheduler</td><td>Cron-like payload scheduler (run at time or repeat interval)</td><td>—</td></tr>
+  <tr><td>payload_search</td><td>Search installed payloads by keyword, view docstrings</td><td>—</td></tr>
+  <tr><td>port_alert</td><td>Monitor subnet for new open ports vs baseline, alert on changes</td><td>nmap</td></tr>
+  <tr><td>process_killer</td><td>List processes by memory, kill with SIGTERM/SIGKILL</td><td>—</td></tr>
   <tr><td>qr_generator</td><td>QR code generator on LCD (IP, WebUI URL, WiFi connect, custom text)</td><td>python3-qrcode</td></tr>
-  <tr><td>system_monitor</td><td>System resource monitor: CPU, RAM, temp, disk, uptime, network</td><td>—</td></tr>
+  <tr><td>skimmer_scanner</td><td>BLE skimmer detector: scan for known skimmer modules (HC-05, HC-06, JDY-31)</td><td>BT adapter</td></tr>
+  <tr><td>strip_clients</td><td>Filter connected clients by signal + filter open APs (no encryption)</td><td>—</td></tr>
+  <tr><td>system_monitor</td><td>System dashboard + Net Info view: CPU, RAM, temp, disk free, interfaces, WiFi signal</td><td>—</td></tr>
+  <tr><td>translator</td><td>Text translator via MyMemory API (10 languages)</td><td>Internet</td></tr>
+  <tr><td>usb_unmount</td><td>Safe USB unmount: list USB devices, unmount + power off</td><td>—</td></tr>
   <tr><td>WanTest</td><td>WAN speed test (download/upload via Speedtest)</td><td>speedtest-cli</td></tr>
+  <tr><td>weather</td><td>Weather display via wttr.in with city selection</td><td>curl, Internet</td></tr>
   <tr><td>webui</td><td>Display WebUI URL on LCD</td><td>—</td></tr>
   <tr><td>wifi_dongle_installer</td><td>USB WiFi dongle driver installer (RTL8812AU, etc.)</td><td>Internet, USB dongle</td></tr>
   <tr><td>wifi_manager_payload</td><td>Launch full WiFi management LCD interface</td><td>—</td></tr>
+  <tr><td>WigleStats</td><td>Wardriving stats + WiGLE API upload toolkit</td><td>Internet, WiGLE account</td></tr>
 </table>
 
 ---
 
-## 🔧 Hardware (5)
+## 🔧 Hardware (7)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -421,12 +469,14 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>gps_tracker</td><td>GPS tracking and logging via serial GPS module (NMEA parsing)</td><td>Serial GPS module (e.g. NEO-6M)</td></tr>
   <tr><td>i2c_scanner</td><td>I2C bus scanner — identify connected devices by address</td><td>I2C enabled in config.txt</td></tr>
   <tr><td>led_control</td><td>Pi LED controller with patterns: idle, scanning, attacking, alert, stealth</td><td>—</td></tr>
+  <tr><td>lte_configure</td><td>LTE/4G modem configuration: APN, connect/disconnect, signal strength</td><td>ModemManager, LTE modem</td></tr>
+  <tr><td>mobile_gps</td><td>Smartphone as GPS: HTTP server receives geolocation from phone browser</td><td>—</td></tr>
   <tr><td>nfc_reader</td><td>NFC/RFID reader via PN532 — read UIDs, dump MIFARE sectors</td><td>PN532 module (I2C)</td></tr>
 </table>
 
 ---
 
-## 🎮 Games (17)
+## 🎮 Games (25)
 
 All games use the D-pad for movement, OK to start/action, KEY1 to restart, KEY3 to exit.
 
@@ -438,17 +488,25 @@ All games use the D-pad for movement, OK to start/action, KEY1 to restart, KEY3 
   <tr><td>game_connect4</td><td>Connect 4 vs AI (minimax alpha-beta, 3 difficulty levels)</td></tr>
   <tr><td>game_flappy</td><td>Flappy Bird clone with pipe obstacles</td></tr>
   <tr><td>game_frogger</td><td>Frogger — cross roads and rivers, ride logs</td></tr>
+  <tr><td>game_glitch_runner</td><td>Cyberpunk endless runner: jump/duck obstacles, increasing speed, glitch death effect</td></tr>
+  <tr><td>game_labyrinth</td><td>Random maze (DFS generation): navigate to exit, timer, solution reveal</td></tr>
   <tr><td>game_minesweeper</td><td>Minesweeper (8x8 grid, 10 mines)</td></tr>
+  <tr><td>game_neon_bikes</td><td>Tron Light Cycles: leave trails, avoid walls and AI opponent</td></tr>
   <tr><td>game_pacman</td><td>Pac-Man with 4 ghosts (Blinky, Pinky, Inky, Clyde AI)</td></tr>
+  <tr><td>game_puzzle</td><td>15-puzzle sliding tiles: 4x4 grid, move counter, solvable scramble</td></tr>
   <tr><td>game_pong</td><td>Pong vs AI opponent</td></tr>
   <tr><td>game_simon</td><td>Simon Says — memory sequence game with 4 colors</td></tr>
   <tr><td>game_snake</td><td>Classic Snake game</td></tr>
   <tr><td>game_sokoban</td><td>Sokoban puzzle (10 levels, undo support)</td></tr>
   <tr><td>game_space_invaders</td><td>Space Invaders with shields, 4 rows of aliens</td></tr>
   <tr><td>game_tetris</td><td>Tetris with rotate, move, hard drop</td></tr>
+  <tr><td>game_text_adventure</td><td>AI text adventure powered by Claude API (offline fallback with 8 scenes)</td></tr>
   <tr><td>game_tictactoe</td><td>Tic-Tac-Toe vs unbeatable minimax AI</td></tr>
+  <tr><td>game_war</td><td>Network war strategy: attack/defend/scan/patch nodes vs AI opponent</td></tr>
+  <tr><td>game_1988</td><td>Retro 1988 arcade shooter: enemies descend, 3 lives, increasing difficulty</td></tr>
   <tr><td>game_firewall_defense</td><td>Tower defense: protect your server from malicious packets (virus, worm, trojan, DDoS, rootkit)</td></tr>
   <tr><td>conways_game_of_life</td><td>Conway's Game of Life cellular automaton</td></tr>
+  <tr><td>game_boy_emulator</td><td>Game Boy ROM emulator on LCD</td></tr>
 </table>
 
 ---
