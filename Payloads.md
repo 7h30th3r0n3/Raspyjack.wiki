@@ -714,6 +714,30 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **Config** | `apt install reaver` (provides both `reaver` and `wash`). |
 </details>
 
+<details align="center">
+<summary><b>evil_portal_manager</b> — Portal lifecycle manager</summary>
+
+| | |
+|---|---|
+| **Usage** | Manage captive portal lifecycle: install, start/stop/restart, select portal page, manage MAC whitelist, view captured credentials |
+| **Why** | Centralized control panel for all portal operations without manually running separate commands |
+| **When** | Running extended captive portal engagements; managing multiple portal templates |
+| **How** | Controls dnsmasq + HTTP server + iptables redirect. Portal pages from `DNSSpoof/sites/`. Whitelist via iptables ACCEPT rules per MAC. State persisted in `/dev/shm/rj_portal_state.json` |
+| **Config** | `dnsmasq-base` required. Portal pages in `DNSSpoof/sites/`. |
+</details>
+
+<details align="center">
+<summary><b>event_triggers</b> — WiFi event monitoring system</summary>
+
+| | |
+|---|---|
+| **Usage** | Background event monitoring: detect deauth floods, new client connections, specific MAC appearances, and WiFi auth captures |
+| **Why** | Automated situational awareness without manual monitoring; get alerted when something happens |
+| **When** | Long-running surveillance; waiting for specific targets; detecting attacks against your own network |
+| **How** | 4 daemon threads: deauth flood via tcpdump frame counting, client connect via ip neigh polling with OUI lookup, MAC trigger via arp-scan, auth capture via Responder log monitoring |
+| **Config** | Config at `/root/Raspyjack/loot/Triggers/config.json`. Alerts logged to `alerts.log`. |
+</details>
+
 ---
 
 ### 🌐 Network Payloads
@@ -1048,6 +1072,51 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **When** | During MITM for full HTTP visibility |
 | **How** | Rogue DHCP Option 252, PAC file, HTTP proxy on port 8888 logging URLs/credentials/cookies |
 | **Config** | `apt install dnsmasq-base`. |
+</details>
+
+<details align="center">
+<summary><b>antenna_check</b> — WiFi antenna diagnostics</summary>
+
+| | |
+|---|---|
+| **Usage** | Diagnose WiFi antenna capabilities: driver, chipset, supported bands, channels, TX power, modes |
+| **Why** | Verify USB dongle supports monitor mode and needed bands before launching attacks |
+| **When** | Setting up a new WiFi dongle; troubleshooting monitor mode failures |
+| **How** | Parses `iw dev` and `iw phy` info output. Signal quality test scans nearby APs and shows average dBm |
+</details>
+
+<details align="center">
+<summary><b>firewall_switcher</b> — iptables preset switcher</summary>
+
+| | |
+|---|---|
+| **Usage** | Quickly switch between iptables firewall presets: OPEN, STEALTH, BLOCK-ALL, CUSTOM |
+| **Why** | Fast security posture changes during engagements without memorizing iptables commands |
+| **When** | Switching between reconnaissance (open) and stealth mode; locking down after implant deployment |
+| **How** | Flushes iptables then applies preset rules. STEALTH drops ICMP + rejects unsolicited. Custom rules saved to `/root/Raspyjack/loot/Firewall/presets.json` |
+</details>
+
+<details align="center">
+<summary><b>goodportal</b> — Whitelist captive portal</summary>
+
+| | |
+|---|---|
+| **Usage** | DNS redirect portal where whitelisted MACs get full internet access, others see the portal page |
+| **Why** | Selective access control during engagements; authorize specific devices while capturing others |
+| **When** | Legitimate hotspot with selective interception; authorized testing with whitelist exemptions |
+| **How** | dnsmasq DNS redirect + iptables MAC-based rules. Whitelist persisted in JSON. Add/remove MACs from LCD menu |
+</details>
+
+<details align="center">
+<summary><b>paper_pusher</b> — Network printer prank</summary>
+
+| | |
+|---|---|
+| **Usage** | Discover network printers and send text messages via JetDirect (port 9100) |
+| **Why** | Demonstrate printer security risks during authorized pentests |
+| **When** | Authorized network security assessments; demonstrating unsecured printer risks |
+| **How** | nmap scans ports 9100,631 for printers. Sends raw text via TCP to JetDirect port. Character picker for custom message |
+| **Config** | For authorized pentesting only. |
 </details>
 
 ---
@@ -1422,6 +1491,30 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **Config** | Set target IP of the receiving machine. Optional: XOR encryption key. |
 </details>
 
+<details align="center">
+<summary><b>dropbox_upload</b> — Dropbox loot uploader</summary>
+
+| | |
+|---|---|
+| **Usage** | Upload loot files to Dropbox via API v2 with file browser and progress tracking |
+| **Why** | Cloud exfiltration when direct network transfer is blocked; persistent remote access to loot |
+| **When** | Post-exploitation loot retrieval; backup captured data to cloud |
+| **How** | OAuth2 bearer token auth. File browser on LCD, single or bulk upload. Chunked upload for files >150MB. urllib.request, no external deps |
+| **Config** | Token from `DROPBOX_TOKEN` env var or `/root/Raspyjack/loot/Dropbox/config.json` |
+</details>
+
+<details align="center">
+<summary><b>reverse_ducky</b> — DuckyScript reverse shell generator</summary>
+
+| | |
+|---|---|
+| **Usage** | Generate DuckyScript payloads that establish reverse shells on Windows/Linux/Mac targets |
+| **Why** | Quick payload generation for USB HID injection attacks without manual scripting |
+| **When** | Physical access to target machine; USB drop attacks |
+| **How** | Generates OS-specific DuckyScript: Windows uses PowerShell encoded command, Linux uses bash -i, Mac uses Python. Character picker for callback IP/port. Saves to loot, optionally copies to USB |
+| **Config** | Auto-detects local IP for callback. Default port 4444 |
+</details>
+
 ---
 
 ### 🥷 Evasion Payloads
@@ -1561,6 +1654,30 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **Why** | Manage remote access tunnel without SSH |
 | **When** | Enable/disable Tailscale, check status |
 | **How** | Wraps tailscale CLI with LCD UI |
+</details>
+
+<details align="center">
+<summary><b>pagecord</b> — Discord C2 bot</summary>
+
+| | |
+|---|---|
+| **Usage** | Bi-directional command and control via Discord bot: execute commands, upload/download files, send status |
+| **Why** | Persistent remote access through Discord infrastructure which is rarely blocked |
+| **When** | Long-term implant management; when direct SSH/reverse shell is blocked by firewall |
+| **How** | Polls Discord channel via HTTP API every 3s. Commands: !exec, !upload, !download, !status, !screenshot, !loot. Thread-safe state with immutable snapshots |
+| **Config** | Bot token from `DISCORD_BOT_TOKEN` env var or `/root/Raspyjack/loot/Pagecord/config.json`. Never hardcoded |
+</details>
+
+<details align="center">
+<summary><b>stealthlink</b> — HTTPS stealth reverse shell</summary>
+
+| | |
+|---|---|
+| **Usage** | Reverse shell over HTTPS with keepalive polling and exponential backoff |
+| **Why** | HTTPS blends with normal traffic; survives network interruptions with auto-reconnect |
+| **When** | Implant in hostile networks with deep packet inspection; long-term persistence |
+| **How** | Polls HTTPS server via GET for commands, sends output via POST with Bearer auth. Exponential backoff on failures (10s to 5min max). Shows connection stats on LCD |
+| **Config** | Server URL, auth token, poll interval in `/root/Raspyjack/loot/StealthLink/config.json` |
 </details>
 
 ---
@@ -1867,6 +1984,139 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **How** | Passive 802.11 FromDS/ToDS bit analysis |
 </details>
 
+
+<details align="center">
+<summary><b>ap_hackstats</b> — AP statistics dashboard</summary>
+
+| | |
+|---|---|
+| **Usage** | Live dashboard showing AP statistics: client count, data volume, power, channel, encryption |
+| **Why** | Quickly identify high-value targets (most clients, most data) before attacking |
+| **When** | Initial WiFi reconnaissance phase; selecting targets for evil twin or deauth |
+| **How** | Runs airodump-ng in background, parses CSV output every 3s. Sortable by clients/power/channel. Export to JSON |
+</details>
+
+<details align="center">
+<summary><b>client_hackstats</b> — Client WiFi statistics</summary>
+
+| | |
+|---|---|
+| **Usage** | Aggregate statistics per WiFi client: probe requests, associations, packet count, vendor |
+| **Why** | Profile individual devices; identify high-value targets by activity level |
+| **When** | Client-focused recon; building target device profiles |
+| **How** | Parses airodump-ng client section. Built-in OUI vendor lookup (~30 vendors). Sort by packets/probes |
+</details>
+
+<details align="center">
+<summary><b>examine_ap</b> — Detailed AP examination</summary>
+
+| | |
+|---|---|
+| **Usage** | Deep examination of a single AP: band, encryption details, cipher, auth type, signal, beacons, clients |
+| **Why** | Full picture of target AP security before choosing attack vector |
+| **When** | Pre-attack analysis; determining if WPA2/WPA3/OPN; checking client count |
+| **How** | airodump-ng CSV parsing with three views: AP list, detail panel, connected clients list |
+</details>
+
+<details align="center">
+<summary><b>osint_username</b> — Username OSINT checker</summary>
+
+| | |
+|---|---|
+| **Usage** | Check if a username exists on 30+ social platforms (GitHub, X, Instagram, Reddit, LinkedIn, etc.) |
+| **Why** | Build target profile from a single username; social engineering preparation |
+| **When** | OSINT phase; identifying target's online presence from a known username |
+| **How** | HTTP HEAD/GET to each site URL pattern. 200=found, 404=not found. Background thread with progress bar |
+</details>
+
+<details align="center">
+<summary><b>trig_mac</b> — MAC address trigger</summary>
+
+| | |
+|---|---|
+| **Usage** | Monitor network for a specific MAC address and alert when it appears |
+| **Why** | Know exactly when a target device connects to the network |
+| **When** | Waiting for a specific target; physical surveillance; conference tracking |
+| **How** | Polls ip neigh + arp-scan every 3s. Flash screen on detection. Logs all detections with timestamps |
+</details>
+
+<details align="center">
+<summary><b>flock_detect</b> — Device flock detector</summary>
+
+| | |
+|---|---|
+| **Usage** | Detect groups of WiFi devices that consistently appear and disappear together |
+| **Why** | Identify groups of people traveling together (e.g. security team) by their device correlation |
+| **When** | Conference surveillance; identifying groups; counter-surveillance |
+| **How** | Monitors probe requests via tcpdump. Tracks MAC timestamps. Jaccard similarity to correlate devices within 30s correlation window |
+</details>
+
+<details align="center">
+<summary><b>shodan_query</b> — Shodan InternetDB query</summary>
+
+| | |
+|---|---|
+| **Usage** | Query Shodan InternetDB for IP intelligence: open ports, hostnames, CVEs, CPEs |
+| **Why** | Free, no API key needed; instant reconnaissance on any public IP |
+| **When** | Identifying exposed services on target IPs; vulnerability discovery |
+| **How** | Queries https://internetdb.shodan.io/{ip}. Auto-detects public IP. Character picker for manual input. Load IPs from loot |
+</details>
+
+<details align="center">
+<summary><b>handshake_quality</b> — WPA handshake quality checker</summary>
+
+| | |
+|---|---|
+| **Usage** | Analyze captured .cap files to determine if handshakes are complete and crackable |
+| **Why** | Avoid wasting time cracking incomplete captures; prioritize quality handshakes |
+| **When** | After handshake capture; before sending to hashcat/hashcat |
+| **How** | Runs aircrack-ng and tcpdump to count EAPOL messages. Rates GOOD (4 EAPOL) / PARTIAL (2-3) / BAD (<2) |
+</details>
+
+<details align="center">
+<summary><b>curly</b> — Interactive HTTP probe</summary>
+
+| | |
+|---|---|
+| **Usage** | Send HTTP requests (GET/POST/HEAD/OPTIONS) to any URL and view response on LCD |
+| **Why** | Quick web service probing without needing a full browser or terminal |
+| **When** | Testing web services; checking if a target URL is alive; inspecting HTTP headers |
+| **How** | Runs curl via subprocess. Shows color-coded status (2xx green, 4xx red), response time, size. Toggle headers/body view |
+</details>
+
+<details align="center">
+<summary><b>jelly_sentinel</b> — Passive traffic sentinel</summary>
+
+| | |
+|---|---|
+| **Usage** | Monitor network traffic passively: packet counts, top talkers, protocol distribution |
+| **Why** | Situational awareness of network activity without active scanning |
+| **When** | Initial network assessment; monitoring during long engagements; detecting anomalies |
+| **How** | tcpdump on selected interface. Parses output for IP/protocol stats. Live dashboard with protocol bar chart |
+</details>
+
+<details align="center">
+<summary><b>ethernet_recon</b> — Ethernet interface recon</summary>
+
+| | |
+|---|---|
+| **Usage** | Discover hosts on Ethernet interfaces with detailed scanning |
+| **Why** | Reconnaissance on wired networks (plugged into a switch/router) |
+| **When** | Physical access to wired network; Ethernet-connected implant |
+| **How** | Detects eth/usb/enp interfaces. arp-scan for host discovery. nmap quick scan on selected hosts |
+</details>
+
+<details align="center">
+<summary><b>norse_recon</b> — Multi-tab recon suite</summary>
+
+| | |
+|---|---|
+| **Usage** | Unified dashboard combining WiFi + BLE + Network reconnaissance in 3 tabs |
+| **Why** | Complete environmental awareness in one payload instead of running 3 separate tools |
+| **When** | Initial site survey; ongoing situational awareness |
+| **How** | Tab 1: iw scan for WiFi APs. Tab 2: hcitool lescan for BLE. Tab 3: ip neigh + ss for network. Auto-refresh every 5s |
+</details>
+
 ---
 
 ### 🛠️ Utilities Payloads
@@ -2081,6 +2331,293 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **How** | Launches WiFi LCD management interface |
 </details>
 
+<details align="center">
+<summary><b>alarm_clock</b> — Programmable alarm</summary>
+
+| | |
+|---|---|
+| **Usage** | Large time display with configurable alarm; UP/DOWN set hour, LEFT/RIGHT set minute |
+| **Why** | Timed operations without an external clock or phone |
+| **When** | Scheduled engagement start, timed drops, or field naps |
+| **How** | KEY1 arms/disarms, KEY2 toggles 12h/24h. Visual full-screen flash on alarm trigger |
+</details>
+
+<details align="center">
+<summary><b>button_combo</b> — Button combo actions</summary>
+
+| | |
+|---|---|
+| **Usage** | Map simultaneous button combos to arbitrary shell commands |
+| **Why** | Create hidden shortcuts for emergency actions (wipe, screenshot, kill) |
+| **When** | Operational deployment where quick secret actions are needed |
+| **How** | JSON config maps combos (e.g. KEY1+KEY2) to commands; continuous monitoring for simultaneous presses |
+</details>
+
+<details align="center">
+<summary><b>client_access_mgr</b> — Client access manager</summary>
+
+| | |
+|---|---|
+| **Usage** | MAC-based whitelist/blacklist for portal access via iptables rules |
+| **Why** | Control which clients can reach captive portal or network services |
+| **When** | Evil portal or rogue AP engagements requiring selective access |
+| **How** | Shows connected clients, OK adds to whitelist, KEY1 adds to blacklist; applies iptables rules |
+</details>
+
+<details align="center">
+<summary><b>display_image</b> — LCD image viewer</summary>
+
+| | |
+|---|---|
+| **Usage** | Browse and display PNG/JPG/GIF/BMP images on the LCD |
+| **Why** | Preview captured screenshots or set a custom screensaver image |
+| **When** | Reviewing visual loot or customizing the device appearance |
+| **How** | File browser with fit/fill/stretch resize modes; option to set selected image as screensaver |
+</details>
+
+<details align="center">
+<summary><b>favorites_manager</b> — Payload favorites</summary>
+
+| | |
+|---|---|
+| **Usage** | Browse all payloads, mark favorites, and launch them from a filtered list |
+| **Why** | Quick access to frequently used payloads without scrolling through all |
+| **When** | Day-to-day use when you have go-to payloads |
+| **How** | KEY1 toggles favorite, KEY2 switches to favorites view, OK launches. Stored in JSON |
+</details>
+
+<details align="center">
+<summary><b>gv_alerts</b> — Webhook notification alerts</summary>
+
+| | |
+|---|---|
+| **Usage** | Monitor loot directory and send webhook alerts on new file detection |
+| **Why** | Get real-time push notifications when any payload captures data |
+| **When** | Unattended deployments where you need remote alerts |
+| **How** | Polls loot directory at configurable interval; sends Discord/Slack/generic webhook on new files |
+</details>
+
+<details align="center">
+<summary><b>hackstats_dashboard</b> — Attack statistics</summary>
+
+| | |
+|---|---|
+| **Usage** | Aggregated stats from loot directory: handshakes, credentials, scans, hosts |
+| **Why** | At-a-glance engagement progress and productivity metrics |
+| **When** | Mid-engagement review or post-operation debrief |
+| **How** | Scans loot subdirectories, counts files by extension, shows timeline by hour |
+</details>
+
+<details align="center">
+<summary><b>handshake_sanitiser</b> — Handshake cleaner</summary>
+
+| | |
+|---|---|
+| **Usage** | Strip non-EAPOL frames from .cap/.pcap files for cleaner cracking input |
+| **Why** | Smaller files crack faster; removes noise from captures |
+| **When** | After capturing WPA handshakes, before uploading to hashcat/hashtopolis |
+| **How** | Uses tshark to filter EAPOL only. Single or batch mode. Output to Handshakes_Clean/ |
+</details>
+
+<details align="center">
+<summary><b>hashtopolis_upload</b> — Hashtopolis uploader</summary>
+
+| | |
+|---|---|
+| **Usage** | Upload .hc22000/.hccapx hash files to a Hashtopolis server via REST API |
+| **Why** | Offload cracking to distributed Hashtopolis infrastructure from the field |
+| **When** | After converting handshakes; when local cracking is too slow |
+| **How** | Character picker for server URL and API key config; uploads via REST API |
+</details>
+
+<details align="center">
+<summary><b>hccapx_converter</b> — Hashcat converter</summary>
+
+| | |
+|---|---|
+| **Usage** | Convert .cap files to .hc22000 format for hashcat cracking |
+| **Why** | Hashcat requires .hc22000; raw captures are not directly usable |
+| **When** | After capturing WPA handshakes, before cracking |
+| **How** | Uses hcxpcapngtool (or cap2hccapx fallback). Single or batch conversion with hash counting |
+</details>
+
+<details align="center">
+<summary><b>icmp_alert</b> — ICMP ping alert</summary>
+
+| | |
+|---|---|
+| **Usage** | Monitor incoming ICMP ping requests and alert on each one received |
+| **Why** | Detect network scanning or liveness checks targeting the device |
+| **When** | Defensive monitoring; detecting reconnaissance against the implant |
+| **How** | Captures ICMP via tcpdump; shows source IP, timestamp, and running counter |
+</details>
+
+<details align="center">
+<summary><b>irc_chat</b> — IRC client</summary>
+
+| | |
+|---|---|
+| **Usage** | Connect to IRC servers, join channels, send and receive messages from the LCD |
+| **Why** | Out-of-band communication channel that bypasses common monitoring |
+| **When** | Team coordination during engagements; covert comms |
+| **How** | Connects to configurable server (default: irc.libera.chat), character picker for input, auto-generated nick |
+</details>
+
+<details align="center">
+<summary><b>morse_code</b> — Morse encoder/decoder</summary>
+
+| | |
+|---|---|
+| **Usage** | Encode text to visual dots/dashes or decode manual input back to text |
+| **Why** | Covert communication or educational tool |
+| **When** | Encoding messages for non-digital transmission; learning Morse |
+| **How** | Standard ITU table. Decode mode: KEY1 for dot, OK for dash. Visual output on LCD |
+</details>
+
+<details align="center">
+<summary><b>net_tools</b> — 7-in-1 network tools</summary>
+
+| | |
+|---|---|
+| **Usage** | Ping, traceroute, mtr, nslookup, netstat, route, and ARP table in one menu |
+| **Why** | Essential network diagnostics without SSH access |
+| **When** | Troubleshooting connectivity, verifying routes, checking DNS |
+| **How** | Interactive menu with character picker for IP/hostname input; scrollable results |
+</details>
+
+<details align="center">
+<summary><b>news_reader</b> — RSS feed reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read security news from TheHackersNews, BleepingComputer, KrebsOnSecurity |
+| **Why** | Stay informed on latest vulnerabilities and exploits during downtime |
+| **When** | Idle time between operations; checking for relevant zero-days |
+| **How** | Parses RSS feeds, scrollable article list with summary view. Configurable feed URLs |
+</details>
+
+<details align="center">
+<summary><b>package_installer</b> — Package installer</summary>
+
+| | |
+|---|---|
+| **Usage** | Install apt or pip packages interactively from the LCD |
+| **Why** | Add missing tools in the field without SSH access |
+| **When** | Missing a dependency or tool during an engagement |
+| **How** | Character picker for package name, scrollable install output, shows installed package count |
+</details>
+
+<details align="center">
+<summary><b>password_generator</b> — Password generator</summary>
+
+| | |
+|---|---|
+| **Usage** | Generate cryptographically secure passwords with configurable options |
+| **Why** | Create strong passwords for rogue APs, portals, or test accounts |
+| **When** | Setting up infrastructure that needs random credentials |
+| **How** | Uses Python secrets module. Length 8-64, toggle lower/upper/digits/symbols. Save to loot |
+</details>
+
+<details align="center">
+<summary><b>payload_search</b> — Payload search</summary>
+
+| | |
+|---|---|
+| **Usage** | Search installed payloads by keyword with docstring preview |
+| **Why** | Quickly find the right payload without browsing all categories |
+| **When** | You know what you need but not which payload does it |
+| **How** | Keyword matching against payload names and docstrings extracted via ast.parse |
+</details>
+
+<details align="center">
+<summary><b>port_alert</b> — Port alert monitor</summary>
+
+| | |
+|---|---|
+| **Usage** | Periodic nmap scan that alerts on newly opened ports in local subnet |
+| **Why** | Detect new services or backdoors appearing on the network |
+| **When** | Continuous defensive monitoring during engagement |
+| **How** | Scans subnet every 120s, compares against baseline, alerts on new open ports |
+</details>
+
+<details align="center">
+<summary><b>process_killer</b> — Process manager</summary>
+
+| | |
+|---|---|
+| **Usage** | List processes sorted by memory with kill capability |
+| **Why** | Kill hung payloads or reclaim memory without SSH |
+| **When** | Device running slow; rogue process consuming resources |
+| **How** | UP/DOWN to navigate, KEY1 sends SIGTERM, KEY2 sends SIGKILL, OK refreshes list |
+</details>
+
+<details align="center">
+<summary><b>skimmer_scanner</b> — BLE skimmer scanner</summary>
+
+| | |
+|---|---|
+| **Usage** | Detect known Bluetooth skimmer modules (HC-05, HC-06, JDY-31) via BLE scan |
+| **Why** | Find credit card skimmers at ATMs, gas pumps, or payment terminals |
+| **When** | Physical security sweeps; counter-fraud checks |
+| **How** | BLE scan filtering for known skimmer device names; red flash alert on suspicious devices |
+</details>
+
+<details align="center">
+<summary><b>strip_clients</b> — Client and AP filter</summary>
+
+| | |
+|---|---|
+| **Usage** | Filter connected clients by signal strength or APs by encryption type |
+| **Why** | Focus on nearby targets or find unencrypted access points |
+| **When** | WiFi recon refinement; identifying weak targets |
+| **How** | Two modes: client filter by RSSI threshold, AP filter showing only open/unencrypted. Export results |
+</details>
+
+<details align="center">
+<summary><b>translator</b> — Text translator</summary>
+
+| | |
+|---|---|
+| **Usage** | Translate text between 10 languages using MyMemory free API |
+| **Why** | Translate captured foreign-language data or SSIDs in the field |
+| **When** | International engagements; decoding non-English content |
+| **How** | Character picker for input, select target language (EN/FR/ES/DE/IT/PT/JA/ZH/RU/AR), scrollable result |
+</details>
+
+<details align="center">
+<summary><b>usb_unmount</b> — USB safe unmount</summary>
+
+| | |
+|---|---|
+| **Usage** | List USB storage devices and safely unmount/eject them |
+| **Why** | Prevent data corruption when removing USB drives with loot |
+| **When** | Before physically unplugging any USB storage device |
+| **How** | Lists USB devices from lsblk, unmount + power off with udisksctl. Confirmation before ejecting |
+</details>
+
+<details align="center">
+<summary><b>weather</b> — Weather display</summary>
+
+| | |
+|---|---|
+| **Usage** | Fetch and display current weather conditions on the LCD |
+| **Why** | Plan outdoor wardriving or physical recon around weather |
+| **When** | Before outdoor operations; quick weather check |
+| **How** | Fetches from wttr.in via curl. City selector with persistence. Shows temperature, wind, humidity, precipitation |
+</details>
+
+<details align="center">
+<summary><b>WigleStats</b> — Wardriving stats + WiGLE upload</summary>
+
+| | |
+|---|---|
+| **Usage** | View wardriving statistics and upload .csv data to WiGLE API |
+| **Why** | Contribute to WiGLE database and track personal wardriving progress |
+| **When** | After wardriving sessions; uploading collected WiFi survey data |
+| **How** | Uploads .csv to api.wigle.net with Basic auth. Shows upload progress and stats |
+</details>
+
+
 ---
 
 ### 🔧 Hardware Payloads
@@ -2143,14 +2680,36 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **Config** | PN532 NFC module connected via I2C (addr 0x24). `dtparam=i2c_arm=on` in config.txt. |
 </details>
 
+<details align="center">
+<summary><b>lte_configure</b> — LTE/4G modem configuration</summary>
+
+| | |
+|---|---|
+| **Usage** | Configure and manage LTE/4G modems: set APN, connect/disconnect, view signal strength |
+| **Why** | Mobile data connectivity when WiFi is unavailable or for independent C2 channel |
+| **When** | Field deployments without WiFi; setting up cellular backhaul |
+| **How** | Uses mmcli (ModemManager) to detect modem, set APN, manage connections. Shows signal bars and registration status on LCD |
+</details>
+
+<details align="center">
+<summary><b>mobile_gps</b> — Smartphone GPS receiver</summary>
+
+| | |
+|---|---|
+| **Usage** | Turn a smartphone into a GPS source by serving a web page with geolocation API |
+| **Why** | GPS without dedicated hardware; use any smartphone as position source |
+| **When** | Wardriving without GPS module; location tracking during engagements |
+| **How** | HTTP server on port 8888 serves HTML with JavaScript navigator.geolocation. Phone sends coords to RPi. Logs track to CSV |
+</details>
+
 ---
 
-### 🎮 Games (17)
+### 🎮 Games (25)
 
 > All games: **D-pad** = move, **OK** = action, **KEY1** = restart, **KEY3** = exit
 
 <details align="center">
-<summary>View all 16 games</summary>
+<summary>View all 24 games</summary>
 
 | Game | Description |
 |------|-------------|
@@ -2171,3 +2730,93 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **game_tictactoe** | Tic-Tac-Toe vs unbeatable minimax AI |
 | **conways_game_of_life** | Cellular automaton simulation |
 </details>
+
+<details align="center">
+<summary><b>game_text_adventure</b> — LLM text adventure</summary>
+
+| | |
+|---|---|
+| **Usage** | AI-powered cyberpunk text adventure using Claude API with offline fallback |
+| **Why** | Interactive entertainment; showcase AI integration on embedded device |
+| **When** | Downtime during engagements; demo of API capabilities |
+| **How** | Calls Anthropic Messages API (claude-haiku-4-5-20251001). System prompt generates scenes with [A]/[B] choices. 8-scene offline fallback when no API key |
+| **Config** | ANTHROPIC_API_KEY env var or /root/Raspyjack/loot/Games/llm_config.json |
+</details>
+
+<details align="center">
+<summary><b>game_neon_bikes</b> — Tron Light Cycles</summary>
+
+| | |
+|---|---|
+| **Usage** | 2-player Tron game vs AI on 64x64 grid: leave trails, avoid walls |
+| **Why** | Classic arcade game adapted for tiny screen |
+| **When** | Downtime; arcade fun |
+| **How** | AI uses flood-fill reachability heuristic. Player green, AI red. Score = survival ticks |
+</details>
+
+<details align="center">
+<summary><b>game_glitch_runner</b> — Cyberpunk endless runner</summary>
+
+| | |
+|---|---|
+| **Usage** | Side-scrolling runner: jump tall obstacles, duck low ones, increasing speed |
+| **Why** | Addictive arcade gameplay with cyberpunk aesthetic |
+| **When** | Quick gaming sessions |
+| **How** | Green/magenta/cyan colors. Glitch death effect (random pixel noise). Persistent high score |
+</details>
+
+<details align="center">
+<summary><b>game_labyrinth</b> — Random maze</summary>
+
+| | |
+|---|---|
+| **Usage** | Navigate randomly generated mazes from top-left to bottom-right exit |
+| **Why** | Procedurally generated puzzles; endless replayability |
+| **When** | Puzzle time |
+| **How** | DFS recursive backtracking maze generation. 15x15 grid. Timer. KEY2 reveals BFS solution path |
+</details>
+
+<details align="center">
+<summary><b>game_puzzle</b> — 15-puzzle sliding tiles</summary>
+
+| | |
+|---|---|
+| **Usage** | Classic 4x4 sliding tile puzzle: arrange tiles 1-15 in order |
+| **Why** | Classic brain teaser on tiny screen |
+| **When** | Quick puzzle break |
+| **How** | Scrambled via 150+ random valid moves (guaranteed solvable). Move counter. Color-coded tiles |
+</details>
+
+<details align="center">
+<summary><b>game_war</b> — Network war strategy</summary>
+
+| | |
+|---|---|
+| **Usage** | Turn-based strategy: attack, defend, scan, and patch network nodes vs AI |
+| **Why** | Educational cybersecurity game teaching attack/defense concepts |
+| **When** | Learning or downtime |
+| **How** | 5 nodes per side (WEB/DB/DNS/FW/VPN). Actions: SCAN/ATTACK/DEFEND/PATCH. Combat: damage = attack - defense + random |
+</details>
+
+<details align="center">
+<summary><b>game_1988</b> — Retro arcade shooter</summary>
+
+| | |
+|---|---|
+| **Usage** | Top-down shooter: enemies descend, LEFT/RIGHT to move, OK to fire |
+| **Why** | Classic 1980s arcade nostalgia on retro hardware |
+| **When** | Arcade sessions |
+| **How** | Grid formation enemies bounce side-to-side. 3 lives. Speed increases every level. Score +10 per kill |
+</details>
+
+<details align="center">
+<summary><b>game_boy_emulator</b> — Game Boy emulator</summary>
+
+| | |
+|---|---|
+| **Usage** | Run Game Boy ROMs on the LCD screen |
+| **Why** | Retro gaming on tiny hardware |
+| **When** | ROM files available; retro gaming sessions |
+| **How** | Emulates Game Boy hardware. Load ROMs from filesystem |
+</details>
+
