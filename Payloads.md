@@ -2,7 +2,7 @@
 
 # 🧩 Payloads
 
-**226 payloads across 13 categories**
+**231 payloads across 13 categories**
 
 </div>
 
@@ -166,7 +166,7 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
 
 <table align="center">
   <tr><th>Category</th><th>Count</th><th>Description</th></tr>
-  <tr><td>📡 WiFi</td><td>15</td><td>WiFi attacks, evil portal manager, event triggers, deauth, WPA capture, WPS</td></tr>
+  <tr><td>📡 WiFi</td><td>16</td><td>WiFi attacks, captive portal, event triggers, deauth, WPA capture, WPS, pwnagotchi</td></tr>
   <tr><td>🌐 Network</td><td>34</td><td>L2-L4 attacks, firewall switcher, antenna diagnostics, goodportal, printer prank</td></tr>
   <tr><td>🔑 Credentials</td><td>12</td><td>Credential harvesting, brute-force, cracking, Kerberoasting, PtH</td></tr>
   <tr><td>🔵 Bluetooth</td><td>7</td><td>BLE/BT scanning, spoofing, replay, spam, DoS</td></tr>
@@ -175,7 +175,7 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
   <tr><td>🥷 Evasion</td><td>6</td><td>Stealth: MAC spoof, log cleaning, fingerprint spoof</td></tr>
   <tr><td>🔗 Remote Access</td><td>9</td><td>Reverse shells, SSH tunnels, SOCKS proxy, Discord C2, HTTPS stealth shell</td></tr>
   <tr><td>🔍 Reconnaissance</td><td>46</td><td>Scanning, OSINT, Shodan, AP/client stats, flock detection, Norse recon suite</td></tr>
-  <tr><td>🛠️ Utilities</td><td>47</td><td>Net tools, weather, IRC, morse, translator, hackstats, favorites, and more</td></tr>
+  <tr><td>🛠️ Utilities</td><td>49</td><td>Net tools, weather, IRC, morse, translator, hackstats, favorites, video player, interface manager, and more</td></tr>
   <tr><td>🔧 Hardware</td><td>7</td><td>GPIO, I2C, NFC, GPS, LED, LTE modem, mobile GPS</td></tr>
   <tr><td>🎮 Games</td><td>25</td><td>Pac-Man, Tetris, Snake, Tron, LLM adventure, labyrinth, puzzle, war, and more</td></tr>
   <tr><td>📝 Examples</td><td>1</td><td>Payload template and button demo</td></tr>
@@ -183,15 +183,14 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
 
 ---
 
-## 📡 WiFi (15)
+## 📡 WiFi (16)
 
 All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. Alfa AWUS036ACH). The onboard wlan0 is reserved for the WebUI.
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
-  <tr><td>captive_portal</td><td>Advanced captive portal with template selection, lifecycle status indicator</td><td>hostapd, dnsmasq-base</td></tr>
+  <tr><td>captive_portal</td><td>Advanced captive portal with template selection, lifecycle management, SSID editor, MAC whitelist, and portal selection</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>deauth</td><td>Multi-target WiFi deauthentication attack</td><td>aircrack-ng</td></tr>
-  <tr><td>evil_portal_manager</td><td>Portal lifecycle manager: start/stop/restart, select portal page, manage whitelist, view captured creds</td><td>dnsmasq-base</td></tr>
   <tr><td>evil_twin</td><td>Clone a target AP with quick-clone mode (LEFT = 1-click clone)</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>event_triggers</td><td>Event monitoring system: deauth flood detection, client connect alerts, MAC triggers, auth capture alerts</td><td>tcpdump</td></tr>
   <tr><td>handshake_hunter</td><td>WPA2 handshake capture with dedup, visual flash alert, optional Hashtopolis auto-upload</td><td>scapy, aircrack-ng</td></tr>
@@ -204,6 +203,7 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><td>wifi_survey</td><td>Live WiFi recon dashboard: APs, clients, channels, signal</td><td>scapy</td></tr>
   <tr><td>wpa_enterprise_evil</td><td>WPA-Enterprise evil twin with built-in fake RADIUS server</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>wps_pixie</td><td>WPS Pixie Dust + online PIN brute-force</td><td>reaver</td></tr>
+  <tr><td>pwnagotchi</td><td>Automated WiFi handshake hunter with animated pixel art face, channel hopping, deauth, PMKID capture, stealth mode</td><td>scapy, aircrack-ng</td></tr>
 </table>
 
 ---
@@ -406,7 +406,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 
 ---
 
-## 🛠️ Utilities (47)
+## 🛠️ Utilities (49)
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
@@ -457,6 +457,8 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>wifi_dongle_installer</td><td>USB WiFi dongle driver installer (RTL8812AU, etc.)</td><td>Internet, USB dongle</td></tr>
   <tr><td>wifi_manager_payload</td><td>Launch full WiFi management LCD interface</td><td>—</td></tr>
   <tr><td>WigleStats</td><td>Wardriving stats + WiGLE API upload toolkit</td><td>Internet, WiGLE account</td></tr>
+  <tr><td>video_player</td><td>Play MP4/AVI/MKV videos on LCD with file browser, pause/resume, seek</td><td>ffmpeg (python-ffmpeg)</td></tr>
+  <tr><td>iface_manager</td><td>Centralized network interface management: rfkill, monitor mode toggle, up/down for all WiFi/ETH/BT interfaces</td><td>—</td></tr>
 </table>
 
 ---
@@ -482,29 +484,29 @@ All games use the D-pad for movement, OK to start/action, KEY1 to restart, KEY3 
 
 <table align="center">
   <tr><th>Payload</th><th>Description</th></tr>
-  <tr><td>game_2048</td><td>2048 puzzle game</td></tr>
-  <tr><td>game_asteroids</td><td>Asteroids — rotating ship, thrust, shoot, splitting asteroids</td></tr>
-  <tr><td>game_Breakout</td><td>Classic Breakout / brick breaker</td></tr>
-  <tr><td>game_connect4</td><td>Connect 4 vs AI (minimax alpha-beta, 3 difficulty levels)</td></tr>
-  <tr><td>game_flappy</td><td>Flappy Bird clone with pipe obstacles</td></tr>
-  <tr><td>game_frogger</td><td>Frogger — cross roads and rivers, ride logs</td></tr>
-  <tr><td>game_glitch_runner</td><td>Cyberpunk endless runner: jump/duck obstacles, increasing speed, glitch death effect</td></tr>
-  <tr><td>game_labyrinth</td><td>Random maze (DFS generation): navigate to exit, timer, solution reveal</td></tr>
-  <tr><td>game_minesweeper</td><td>Minesweeper (8x8 grid, 10 mines)</td></tr>
-  <tr><td>game_neon_bikes</td><td>Tron Light Cycles: leave trails, avoid walls and AI opponent</td></tr>
-  <tr><td>game_pacman</td><td>Pac-Man with 4 ghosts (Blinky, Pinky, Inky, Clyde AI)</td></tr>
-  <tr><td>game_puzzle</td><td>15-puzzle sliding tiles: 4x4 grid, move counter, solvable scramble</td></tr>
-  <tr><td>game_pong</td><td>Pong vs AI opponent</td></tr>
-  <tr><td>game_simon</td><td>Simon Says — memory sequence game with 4 colors</td></tr>
-  <tr><td>game_snake</td><td>Classic Snake game</td></tr>
-  <tr><td>game_sokoban</td><td>Sokoban puzzle (10 levels, undo support)</td></tr>
-  <tr><td>game_space_invaders</td><td>Space Invaders with shields, 4 rows of aliens</td></tr>
-  <tr><td>game_tetris</td><td>Tetris with rotate, move, hard drop</td></tr>
-  <tr><td>game_text_adventure</td><td>AI text adventure powered by Claude API (offline fallback with 8 scenes)</td></tr>
-  <tr><td>game_tictactoe</td><td>Tic-Tac-Toe vs unbeatable minimax AI</td></tr>
-  <tr><td>game_war</td><td>Network war strategy: attack/defend/scan/patch nodes vs AI opponent</td></tr>
-  <tr><td>game_1988</td><td>Retro 1988 arcade shooter: enemies descend, 3 lives, increasing difficulty</td></tr>
-  <tr><td>game_firewall_defense</td><td>Tower defense: protect your server from malicious packets (virus, worm, trojan, DDoS, rootkit)</td></tr>
+  <tr><td>2048</td><td>2048 puzzle game</td></tr>
+  <tr><td>asteroids</td><td>Asteroids — rotating ship, thrust, shoot, splitting asteroids</td></tr>
+  <tr><td>Breakout</td><td>Classic Breakout / brick breaker</td></tr>
+  <tr><td>connect4</td><td>Connect 4 vs AI (minimax alpha-beta, 3 difficulty levels)</td></tr>
+  <tr><td>flappy</td><td>Flappy Bird clone with pipe obstacles</td></tr>
+  <tr><td>frogger</td><td>Frogger — cross roads and rivers, ride logs</td></tr>
+  <tr><td>glitch_runner</td><td>Cyberpunk endless runner: jump/duck obstacles, increasing speed, glitch death effect</td></tr>
+  <tr><td>labyrinth</td><td>Random maze (DFS generation): navigate to exit, timer, solution reveal</td></tr>
+  <tr><td>minesweeper</td><td>Minesweeper (8x8 grid, 10 mines)</td></tr>
+  <tr><td>neon_bikes</td><td>Tron Light Cycles: leave trails, avoid walls and AI opponent</td></tr>
+  <tr><td>pacman</td><td>Pac-Man with 4 ghosts (Blinky, Pinky, Inky, Clyde AI)</td></tr>
+  <tr><td>puzzle</td><td>15-puzzle sliding tiles: 4x4 grid, move counter, solvable scramble</td></tr>
+  <tr><td>pong</td><td>Pong vs AI opponent</td></tr>
+  <tr><td>simon</td><td>Simon Says — memory sequence game with 4 colors</td></tr>
+  <tr><td>snake</td><td>Classic Snake game</td></tr>
+  <tr><td>sokoban</td><td>Sokoban puzzle (10 levels, undo support)</td></tr>
+  <tr><td>space_invaders</td><td>Space Invaders with shields, 4 rows of aliens</td></tr>
+  <tr><td>tetris</td><td>Tetris with rotate, move, hard drop</td></tr>
+  <tr><td>text_adventure</td><td>AI text adventure powered by Claude API (offline fallback with 8 scenes)</td></tr>
+  <tr><td>tictactoe</td><td>Tic-Tac-Toe vs unbeatable minimax AI</td></tr>
+  <tr><td>war</td><td>Network war strategy: attack/defend/scan/patch nodes vs AI opponent</td></tr>
+  <tr><td>1988</td><td>Retro 1988 arcade shooter: enemies descend, 3 lives, increasing difficulty</td></tr>
+  <tr><td>firewall_defense</td><td>Tower defense: protect your server from malicious packets (virus, worm, trojan, DDoS, rootkit)</td></tr>
   <tr><td>conways_game_of_life</td><td>Conway's Game of Life cellular automaton</td></tr>
   <tr><td>game_boy_emulator</td><td>Game Boy ROM emulator on LCD</td></tr>
 </table>
@@ -566,15 +568,15 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 ### 📡 WiFi Payloads
 
 <details align="center">
-<summary><b>captive_portal</b> — Rogue AP with phishing portal</summary>
+<summary><b>captive_portal</b> — Rogue AP with phishing portal + lifecycle management</summary>
 
 | | |
 |---|---|
-| **Usage** | Launch a rogue open WiFi AP serving a customizable phishing login page |
-| **Why** | Harvest credentials from users who connect and "log in" to access WiFi |
-| **When** | Social engineering engagements; employee security awareness testing |
-| **How** | hostapd (open AP) + dnsmasq (DHCP/DNS redirect) + HTTP server serving templates from `DNSSpoof/sites/`. Credentials logged to loot |
-| **Config** | `apt install hostapd dnsmasq-base` — Optional: add phishing templates to `DNSSpoof/sites/`. |
+| **Usage** | Launch a rogue open WiFi AP serving a customizable phishing login page. Includes full lifecycle management: start/stop/restart, SSID editor, MAC whitelist, and portal template selection |
+| **Why** | Harvest credentials from users who connect and "log in" to access WiFi. Centralized control panel for all portal operations |
+| **When** | Social engineering engagements; employee security awareness testing; extended captive portal campaigns |
+| **How** | hostapd (open AP) + dnsmasq (DHCP/DNS redirect) + HTTP server serving templates from `DNSSpoof/sites/`. Whitelist via iptables ACCEPT rules per MAC. State persisted in `/dev/shm/rj_portal_state.json`. Credentials logged to loot |
+| **Config** | `apt install hostapd dnsmasq-base` — Portal pages in `DNSSpoof/sites/`. |
 </details>
 
 <details align="center">
@@ -715,18 +717,6 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>evil_portal_manager</b> — Portal lifecycle manager</summary>
-
-| | |
-|---|---|
-| **Usage** | Manage captive portal lifecycle: install, start/stop/restart, select portal page, manage MAC whitelist, view captured credentials |
-| **Why** | Centralized control panel for all portal operations without manually running separate commands |
-| **When** | Running extended captive portal engagements; managing multiple portal templates |
-| **How** | Controls dnsmasq + HTTP server + iptables redirect. Portal pages from `DNSSpoof/sites/`. Whitelist via iptables ACCEPT rules per MAC. State persisted in `/dev/shm/rj_portal_state.json` |
-| **Config** | `dnsmasq-base` required. Portal pages in `DNSSpoof/sites/`. |
-</details>
-
-<details align="center">
 <summary><b>event_triggers</b> — WiFi event monitoring system</summary>
 
 | | |
@@ -736,6 +726,17 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **When** | Long-running surveillance; waiting for specific targets; detecting attacks against your own network |
 | **How** | 4 daemon threads: deauth flood via tcpdump frame counting, client connect via ip neigh polling with OUI lookup, MAC trigger via arp-scan, auth capture via Responder log monitoring |
 | **Config** | Config at `/root/Raspyjack/loot/Triggers/config.json`. Alerts logged to `alerts.log`. |
+</details>
+
+<details align="center">
+<summary><b>pwnagotchi</b> — Automated WiFi handshake hunter</summary>
+
+| | |
+|---|---|
+| **Usage** | Automated WiFi handshake capture with animated pixel art face that reacts to activity |
+| **Why** | Set-and-forget handshake collection with visual feedback; combines channel hopping, deauth, and PMKID capture in one tool |
+| **When** | Long-term passive WiFi assessment; warwalking; unattended handshake harvesting |
+| **How** | Channel hopping with targeted deauth bursts and PMKID association requests. Animated pixel art face shows mood based on capture rate. Stealth mode reduces TX power and disables deauth. Captured handshakes saved as .cap files in loot |
 </details>
 
 ---
@@ -2617,6 +2618,28 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 | **How** | Uploads .csv to api.wigle.net with Basic auth. Shows upload progress and stats |
 </details>
 
+<details align="center">
+<summary><b>video_player</b> — LCD video player</summary>
+
+| | |
+|---|---|
+| **Usage** | Play MP4, AVI, and MKV video files on the LCD screen with a built-in file browser |
+| **Why** | Review recorded footage, play media, or display video content directly on the device |
+| **When** | Reviewing captured surveillance footage; displaying instructional videos; downtime entertainment |
+| **How** | File browser navigates filesystem for video files. ffmpeg decodes frames and renders to LCD at native resolution. Controls: OK = pause/resume, LEFT/RIGHT = seek, KEY3 = exit |
+</details>
+
+<details align="center">
+<summary><b>iface_manager</b> — Network interface manager</summary>
+
+| | |
+|---|---|
+| **Usage** | Centralized management of all network interfaces: WiFi, Ethernet, and Bluetooth |
+| **Why** | Quick toggle of interface states, monitor mode, and rfkill without memorizing CLI commands |
+| **When** | Setting up interfaces before an engagement; toggling monitor mode; troubleshooting connectivity; enabling/disabling radios |
+| **How** | Lists all WiFi, ETH, and BT interfaces with live status. Actions: UP/DOWN toggle, rfkill block/unblock, monitor mode on/off via airmon-ng. Color-coded interface states on LCD |
+</details>
+
 
 ---
 
@@ -2713,26 +2736,26 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 
 | Game | Description |
 |------|-------------|
-| **game_2048** | Sliding number puzzle — merge tiles to reach 2048 |
-| **game_asteroids** | Rotating ship, thrust, shoot splitting asteroids |
-| **game_Breakout** | Classic brick breaker with paddle and ball |
-| **game_connect4** | Connect 4 vs minimax AI (3 difficulty levels) |
-| **game_flappy** | Flappy Bird — tap to flap, dodge pipes |
-| **game_frogger** | Cross roads and rivers, ride logs, fill 5 home slots |
-| **game_minesweeper** | 8x8 grid, 10 mines, flag and reveal |
-| **game_pacman** | Pac-Man with 4 AI ghosts (Blinky, Pinky, Inky, Clyde) |
-| **game_pong** | Pong vs AI with increasing ball speed |
-| **game_simon** | Simon Says memory sequence with 4 colors |
-| **game_snake** | Classic Snake — eat, grow, don't crash |
-| **game_sokoban** | Box-pushing puzzle, 10 levels, undo support |
-| **game_space_invaders** | 4 rows of aliens, shields, 3 lives |
-| **game_tetris** | Rotate, move, drop, clear lines |
-| **game_tictactoe** | Tic-Tac-Toe vs unbeatable minimax AI |
+| **2048** | Sliding number puzzle — merge tiles to reach 2048 |
+| **asteroids** | Rotating ship, thrust, shoot splitting asteroids |
+| **Breakout** | Classic brick breaker with paddle and ball |
+| **connect4** | Connect 4 vs minimax AI (3 difficulty levels) |
+| **flappy** | Flappy Bird — tap to flap, dodge pipes |
+| **frogger** | Cross roads and rivers, ride logs, fill 5 home slots |
+| **minesweeper** | 8x8 grid, 10 mines, flag and reveal |
+| **pacman** | Pac-Man with 4 AI ghosts (Blinky, Pinky, Inky, Clyde) |
+| **pong** | Pong vs AI with increasing ball speed |
+| **simon** | Simon Says memory sequence with 4 colors |
+| **snake** | Classic Snake — eat, grow, don't crash |
+| **sokoban** | Box-pushing puzzle, 10 levels, undo support |
+| **space_invaders** | 4 rows of aliens, shields, 3 lives |
+| **tetris** | Rotate, move, drop, clear lines |
+| **tictactoe** | Tic-Tac-Toe vs unbeatable minimax AI |
 | **conways_game_of_life** | Cellular automaton simulation |
 </details>
 
 <details align="center">
-<summary><b>game_text_adventure</b> — LLM text adventure</summary>
+<summary><b>text_adventure</b> — LLM text adventure</summary>
 
 | | |
 |---|---|
@@ -2744,7 +2767,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>game_neon_bikes</b> — Tron Light Cycles</summary>
+<summary><b>neon_bikes</b> — Tron Light Cycles</summary>
 
 | | |
 |---|---|
@@ -2755,7 +2778,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>game_glitch_runner</b> — Cyberpunk endless runner</summary>
+<summary><b>glitch_runner</b> — Cyberpunk endless runner</summary>
 
 | | |
 |---|---|
@@ -2766,7 +2789,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>game_labyrinth</b> — Random maze</summary>
+<summary><b>labyrinth</b> — Random maze</summary>
 
 | | |
 |---|---|
@@ -2777,7 +2800,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>game_puzzle</b> — 15-puzzle sliding tiles</summary>
+<summary><b>puzzle</b> — 15-puzzle sliding tiles</summary>
 
 | | |
 |---|---|
@@ -2788,7 +2811,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>game_war</b> — Network war strategy</summary>
+<summary><b>war</b> — Network war strategy</summary>
 
 | | |
 |---|---|
@@ -2799,7 +2822,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>game_1988</b> — Retro arcade shooter</summary>
+<summary><b>1988</b> — Retro arcade shooter</summary>
 
 | | |
 |---|---|
