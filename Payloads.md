@@ -166,7 +166,7 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
 
 <table align="center">
   <tr><th>Category</th><th>Count</th><th>Description</th></tr>
-  <tr><td>📡 WiFi</td><td>16</td><td>WiFi attacks, captive portal, event triggers, deauth, WPA capture, WPS, pwnagotchi</td></tr>
+  <tr><td>📡 WiFi</td><td>16</td><td>WiFi attacks, captive portal, event triggers, deauth, WPA capture, WPS, raspygotchi</td></tr>
   <tr><td>🌐 Network</td><td>34</td><td>L2-L4 attacks, firewall switcher, antenna diagnostics, goodportal, printer prank</td></tr>
   <tr><td>🔑 Credentials</td><td>12</td><td>Credential harvesting, brute-force, cracking, Kerberoasting, PtH</td></tr>
   <tr><td>🔵 Bluetooth</td><td>7</td><td>BLE/BT scanning, spoofing, replay, spam, DoS</td></tr>
@@ -203,7 +203,7 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><td>wifi_survey</td><td>Live WiFi recon dashboard: APs, clients, channels, signal</td><td>scapy</td></tr>
   <tr><td>wpa_enterprise_evil</td><td>WPA-Enterprise evil twin with built-in fake RADIUS server</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>wps_pixie</td><td>WPS Pixie Dust + online PIN brute-force</td><td>reaver</td></tr>
-  <tr><td>pwnagotchi</td><td>Automated WiFi handshake hunter with animated pixel art face, channel hopping, deauth, PMKID capture, stealth mode</td><td>scapy, aircrack-ng</td></tr>
+  <tr><td>raspygotchi</td><td>Automated WiFi handshake hunter with animated pixel art face, channel hopping, deauth, PMKID capture, stealth mode</td><td>scapy, aircrack-ng</td></tr>
 </table>
 
 ---
@@ -729,7 +729,7 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>pwnagotchi</b> — Automated WiFi handshake hunter</summary>
+<summary><b>raspygotchi</b> — Automated WiFi handshake hunter</summary>
 
 | | |
 |---|---|
