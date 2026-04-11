@@ -56,12 +56,12 @@ RaspyJack is a handheld UI that bundles common network testing actions (recon, c
   <tr><td><strong>Evil Portal</strong></td><td>Portal lifecycle manager, whitelist portal, captive portal templates</td></tr>
   <tr><td><strong>Loot viewer</strong></td><td>Loot browser with log filtering, hackstats dashboard, export tools</td></tr>
   <tr><td><strong>Utilities</strong></td><td>Weather, IRC, morse, translator, alarm, package installer, favorites, video player, interface manager</td></tr>
-  <tr><td><strong>WiFi Attacks</strong></td><td>Deauth, evil twin (quick clone), event triggers, chaos SSID flood, raspygotchi</td></tr>
+  <tr><td><strong>WiFi Attacks</strong></td><td>Deauth, evil twin, chaos SSID flood, raspygotchi, ESP-NOW master (wardriving + handshake capture), Unitree robot pentester</td></tr>
   <tr><td><strong>Dead Drop</strong></td><td>Covert dead drop file exchange via USB or network</td></tr>
   <tr><td><strong>Raspygotchi</strong></td><td>Automated WiFi handshake hunter with animated pixel art face</td></tr>
   <tr><td><strong>CIW Zeroclick</strong></td><td>Zero-click WiFi attack toolkit</td></tr>
   <tr><td><strong>Games</strong></td><td>25 games: Pac-Man, Tetris, Tron, LLM adventure, labyrinth, war, and more</td></tr>
-  <tr><td><strong>Payloads</strong></td><td><strong>231 payloads</strong> across 13 categories</td></tr>
+  <tr><td><strong>Payloads</strong></td><td><strong>233 payloads</strong> across 13 categories</td></tr>
   <tr><td><strong>Boot time</strong></td><td>On RPi 0W2: ~22 sec</td></tr>
 </table>
 

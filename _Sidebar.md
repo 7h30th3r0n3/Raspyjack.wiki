@@ -1,17 +1,32 @@
+**RaspyJack Wiki**
+
+---
+
+**Getting Started**
 - [Home](Home)
 - [Installation](Installation)
 - [Hardware](Hardware)
+
+**Using RaspyJack**
 - [Keymap and UI](Keymap-and-UI)
 - [Menu Overview](Menu-Overview)
+- [WiFi Manager](WiFi-Manager)
+
+**Payloads**
+- [Payloads](Payloads)
+
+**Built-in Tools**
 - [Nmap Scan](Nmap-Scan)
-- [Reverse Shell](Reverse-Shell)
 - [Responder](Responder)
+- [Reverse Shell](Reverse-Shell)
 - [MITM and Sniff](MITM-and-Sniff)
 - [DNS Spoofing](DNS-Spoofing)
 - [Network Info](Network-Info)
-- [WiFi Manager](WiFi-Manager)
+
+**Utilities**
 - [Read Files](Read-Files)
-- [Payloads](Payloads)
-- [Other Features](Other-Features)
 - [Discord Webhook](Discord-Webhook)
+- [Other Features](Other-Features)
+
+**Reference**
 - [File Structure](File-Structure)

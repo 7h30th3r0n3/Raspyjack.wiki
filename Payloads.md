@@ -2,7 +2,7 @@
 
 # 🧩 Payloads
 
-**231 payloads across 13 categories**
+**233 payloads across 13 categories**
 
 </div>
 
@@ -166,7 +166,7 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
 
 <table align="center">
   <tr><th>Category</th><th>Count</th><th>Description</th></tr>
-  <tr><td>📡 WiFi</td><td>16</td><td>WiFi attacks, captive portal, event triggers, deauth, WPA capture, WPS, raspygotchi</td></tr>
+  <tr><td>📡 WiFi</td><td>18</td><td>WiFi attacks, captive portal, deauth, WPA capture, WPS, raspygotchi, ESP-NOW master, Unitree robot pentester</td></tr>
   <tr><td>🌐 Network</td><td>34</td><td>L2-L4 attacks, firewall switcher, antenna diagnostics, goodportal, printer prank</td></tr>
   <tr><td>🔑 Credentials</td><td>12</td><td>Credential harvesting, brute-force, cracking, Kerberoasting, PtH</td></tr>
   <tr><td>🔵 Bluetooth</td><td>7</td><td>BLE/BT scanning, spoofing, replay, spam, DoS</td></tr>
@@ -183,7 +183,7 @@ Browse [FontAwesome 6 Solid](https://fontawesome.com/v6/search?o=r&s=solid) icon
 
 ---
 
-## 📡 WiFi (16)
+## 📡 WiFi (18)
 
 All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. Alfa AWUS036ACH). The onboard wlan0 is reserved for the WebUI.
 
@@ -191,6 +191,7 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
   <tr><td>captive_portal</td><td>Advanced captive portal with template selection, lifecycle management, SSID editor, MAC whitelist, and portal selection</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>deauth</td><td>Multi-target WiFi deauthentication attack</td><td>aircrack-ng</td></tr>
+  <tr><td>espnow_evil_master</td><td>ESP-NOW receiver for ESP32-C5 slave: wardriving (Wigle CSV + GPS) and handshake capture (PCAP) via monitor mode. Multi-dashboard: Live Feed, Stats, 2.4GHz channels, 5GHz channels, Sniff channel map</td><td>scapy</td></tr>
   <tr><td>evil_twin</td><td>Clone a target AP with quick-clone mode (LEFT = 1-click clone)</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>event_triggers</td><td>Event monitoring system: deauth flood detection, client connect alerts, MAC triggers, auth capture alerts</td><td>tcpdump</td></tr>
   <tr><td>handshake_hunter</td><td>WPA2 handshake capture with dedup, visual flash alert, optional Hashtopolis auto-upload</td><td>scapy, aircrack-ng</td></tr>
@@ -204,6 +205,7 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><td>wpa_enterprise_evil</td><td>WPA-Enterprise evil twin with built-in fake RADIUS server</td><td>hostapd, dnsmasq-base</td></tr>
   <tr><td>wps_pixie</td><td>WPS Pixie Dust + online PIN brute-force</td><td>reaver</td></tr>
   <tr><td>raspygotchi</td><td>Automated WiFi handshake hunter with animated pixel art face, channel hopping, deauth, PMKID capture, stealth mode</td><td>scapy, aircrack-ng</td></tr>
+  <tr><td>unitree_pwn</td><td>Unitree robot security tester (Go1/Go2/B2/H1/G1): WiFi scan, default cred brute-force (CVE-2025-2894), service discovery, UDP remote control</td><td>sshpass</td></tr>
 </table>
 
 ---
@@ -262,7 +264,7 @@ All WiFi attack payloads require a **USB WiFi dongle with monitor mode** (e.g. A
   <tr><td>snmp_walk</td><td>SNMP community string brute-force + MIB walk</td><td>—</td></tr>
   <tr><td>ssh_bruteforce</td><td>SSH credential spray with built-in wordlist</td><td>sshpass</td></tr>
   <tr><td>telnet_grabber</td><td>Telnet banner grab + default credential testing (IoT/routers)</td><td>—</td></tr>
-  <tr><td>wpa_cracker</td><td>WPA handshake (.cap) + PMKID cracker</td><td>aircrack-ng, john</td></tr>
+  <tr><td>wpa_cracker</td><td>WPA/WPA2 cracker via aircrack-ng: single target, network selection (multi-network PCAPs), batch "Crack All" mode with dedup. Supports handshakes + PMKID. Scans loot/Handshakes, loot/Pwnagotchi, loot/ESPNow</td><td>aircrack-ng</td></tr>
   <tr><td>default_creds_scanner</td><td>Multi-protocol default credential scanner (SSH/FTP/Telnet/HTTP/SNMP/MySQL)</td><td>sshpass, scapy</td></tr>
   <tr><td>kerberoast</td><td>Kerberoasting + AS-REP Roasting via impacket</td><td>impacket</td></tr>
   <tr><td>pass_the_hash</td><td>Pass-the-Hash with captured NTLM hashes, remote enum + exec</td><td>smbclient, impacket</td></tr>
@@ -411,7 +413,7 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
 <table align="center">
   <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
   <tr><td>alarm_clock</td><td>Programmable alarm clock with 12h/24h display and visual alert</td><td>—</td></tr>
-  <tr><td>auto_update</td><td>Backup RaspyJack, git pull updates, restart services</td><td>Internet</td></tr>
+  <tr><td>auto_update</td><td>Backup configs, git pull updates, auto-detect display type (128/240) for install script, restore configs, reboot. Rollback support</td><td>Internet</td></tr>
   <tr><td>button_combo</td><td>Configurable button combo to action mapping (e.g. KEY1+KEY2 = screenshot)</td><td>—</td></tr>
   <tr><td>client_access_mgr</td><td>MAC whitelist/blacklist for captive portal access control via iptables</td><td>—</td></tr>
   <tr><td>bt_keyboard_picker</td><td>Scan, pair, trust and connect Bluetooth keyboards</td><td>BT adapter</td></tr>
@@ -419,8 +421,8 @@ USB gadget payloads require a **Pi Zero USB OTG port** connected to the target.
   <tr><td>display_image</td><td>LCD image viewer: browse filesystem, display images with fit/fill/stretch modes</td><td>—</td></tr>
   <tr><td>display_selector</td><td>Switch LCD screen type (ST7735 128x128 / ST7789 240x240) from device menu</td><td>—</td></tr>
   <tr><td>engagement_timer</td><td>Operation timer with phase tracking (Recon/Exploit/Persist/Exfil/Cleanup)</td><td>—</td></tr>
-  <tr><td>favorites_manager</td><td>Payload favorites: browse, toggle favorites, quick launch from favorites list</td><td>—</td></tr>
-  <tr><td>fast_wifi_connect</td><td>Auto-connect to strongest saved WiFi + host discovery after connection</td><td>—</td></tr>
+  <tr><td>favorites_manager</td><td>Payload favorites: browse, toggle, launch. Auto-detects orphaned favorites (renamed/deleted payloads) shown in red for cleanup</td><td>—</td></tr>
+  <tr><td>fast_wifi_connect</td><td>Auto-connect to strongest saved WiFi + host discovery. Interface selection (wlan0/wlan1), reads passwords from both nmcli and WiFi Manager JSON profiles</td><td>nmcli</td></tr>
   <tr><td>fast_wifi_switcher</td><td>Quick wlan0/wlan1 interface switching</td><td>—</td></tr>
   <tr><td>gv_alerts</td><td>Webhook notification alerts: monitor loot dir, send via Discord/Slack/generic webhook</td><td>Webhook URL</td></tr>
   <tr><td>hackstats_dashboard</td><td>Attack statistics dashboard: handshakes, creds, scans, hosts, timeline</td><td>—</td></tr>
@@ -1216,15 +1218,46 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 </details>
 
 <details align="center">
-<summary><b>wpa_cracker</b> — WPA/PMKID offline cracker</summary>
+<summary><b>wpa_cracker</b> — WPA/WPA2 offline cracker (aircrack-ng)</summary>
 
 | | |
 |---|---|
-| **Usage** | Crack WPA handshakes (.cap) and PMKID hashes offline |
+| **Usage** | Crack WPA handshakes and PMKID from .cap/.pcap files |
 | **Why** | Recover WPA passwords from captured material |
-| **When** | After handshake_hunter or pmkid_grab captures |
-| **How** | aircrack-ng for .cap files, John for PMKID. Supports default/rockyou/custom wordlists |
-| **Config** | `apt install aircrack-ng john` — Optional: place `rockyou.txt` or `custom.txt` in `/root/Raspyjack/loot/wordlists/`. |
+| **When** | After handshake capture via deauth, raspygotchi, or ESP-NOW Evil Master |
+| **How** | All cracking via aircrack-ng (handles both handshakes and PMKID natively). Single target, network selection for multi-network PCAPs, or batch "Crack All" with BSSID deduplication |
+| **Loot dirs** | `loot/Handshakes/`, `loot/Pwnagotchi/handshakes/`, `loot/ESPNow/handshakes/` |
+| **Wordlists** | `loot/wordlists/` — includes `00_mini8_wifi.txt` (3827 WiFi passwords, 8+ chars) |
+| **Config** | `apt install aircrack-ng` |
+</details>
+
+<details align="center">
+<summary><b>espnow_evil_master</b> — ESP-NOW receiver for ESP32-C5</summary>
+
+| | |
+|---|---|
+| **Usage** | Receive wardriving AP data and handshake fragments from ESP32-C5 slave over the air |
+| **Why** | Use the Pi as a wardriving/handshake master station instead of a Cardputer |
+| **When** | C5 slave is running in WARD or SNIFF+DEAUTH mode, broadcasting on ESP-NOW channel 1 |
+| **How** | WiFi adapter in monitor mode on ch1, scapy captures vendor-specific action frames (OUI 18:FE:34), parses struct_message (wardriving) or fragments (handshakes) |
+| **Dashboards** | WARD: Live Feed, Stats, 2.4GHz channels, 5GHz channels. SNIFF: Channel Map, Live Fragments, Per-channel Stats |
+| **Output** | Wigle-compatible CSV (`loot/ESPNow/ward_*.csv`), PCAP handshakes (`loot/ESPNow/handshakes/hs_*.pcap`) |
+| **GPS** | Optional via gpsd — coordinates added to CSV when available |
+| **Config** | `pip3 install scapy` — USB WiFi dongle with monitor mode |
+</details>
+
+<details align="center">
+<summary><b>unitree_pwn</b> — Unitree robot security tester</summary>
+
+| | |
+|---|---|
+| **Usage** | Security testing for Unitree robots (Go1, Go2, B2, H1, G1) |
+| **Why** | Test known vulnerabilities from published research (CVE-2025-2894, UniPwn) |
+| **When** | Authorized penetration testing of Unitree robots |
+| **Dashboards** | SCAN (detect Unitree WiFi APs), RECON (service discovery on 192.168.12.1 + 192.168.123.*), CTRL (UDP remote control via port 8082), CREDS (SSH brute-force with known defaults) |
+| **Known defaults** | WiFi: `00000000`, SSH: `unitree/123`, `pi/123`, `root/123` |
+| **Loot** | `loot/Unitree/recon_*.json`, `loot/Unitree/creds_*.json` |
+| **Config** | `apt install sshpass` |
 </details>
 
 ---

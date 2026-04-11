@@ -12,17 +12,17 @@ RaspyJack includes a WiFi management system for scanning, connecting, and switch
 ---
 
 ## Tools Used
-- **iwconfig / iwlist / wpa_supplicant** (WiFi control)
-- **NetworkManager** (optional integration)
+- **nmcli / NetworkManager** (WiFi scanning and connection)
 - RaspyJack WiFi modules (`wifi/` folder)
 
 ---
 
 ## How It Works
 1. Detects WiFi interfaces (wlan0/wlan1/wlan2).
-2. Scans for networks and saves profiles as JSON files.
-3. Connects using the chosen interface.
-4. Updates routing so tools use the selected interface.
+2. Scans for networks using **nmcli** (ensures scan cache consistency with connect).
+3. Connects using the user-selected interface via **Interface Config** menu.
+4. Supports **dual-interface** operation: wlan0 on one AP, wlan1 on another (or monitor mode).
+5. Status bar shows active interface + connected SSID at all times.
 
 ---
 
@@ -49,14 +49,18 @@ Example profile:
 
 ---
 
-## Menu Actions
+## Menu Actions (Full WiFi Manager)
 <ul>
-  <li><strong>FAST WiFi Switcher</strong>: quick wlan0/wlan1 switching UI</li>
-  <li><strong>INSTANT Toggle 0↔1</strong>: toggles between wlan0 and wlan1</li>
-  <li><strong>Switch Interface</strong>: choose the default interface for RaspyJack tools</li>
-  <li><strong>Show Interface Info</strong>: detailed interface status</li>
-  <li><strong>Route Control</strong>: manage system default route</li>
+  <li><strong>Scan Networks</strong>: scan available WiFi via nmcli on the active interface</li>
+  <li><strong>Saved Profiles</strong>: connect or delete saved WiFi profiles (JSON)</li>
+  <li><strong>Quick Connect</strong>: auto-connect to best saved network in range</li>
+  <li><strong>Disconnect</strong>: disconnect the active interface from WiFi</li>
+  <li><strong>Interface Config</strong>: select active interface (wlan0/wlan1/eth0), shows connection status per interface with <code>*</code> marker on active</li>
+  <li><strong>Status & Info</strong>: SSID, IP, interface, dongle count</li>
 </ul>
+
+## Fast WiFi Connect (standalone payload)
+Auto-connect to strongest saved WiFi with interface selection. Reads passwords from both **nmcli saved connections** and **WiFi Manager JSON profiles** (`wifi/profiles/`). Includes host discovery after connection.
 
 ---
 
