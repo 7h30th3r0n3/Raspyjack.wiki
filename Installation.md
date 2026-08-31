@@ -1,87 +1,116 @@
-# Installation
+<div align="center">
 
-## Quick Install
+# 🛠 Installation
+
+</div>
+
+---
+
+## 🧱 Part 1: Setup OS (Raspberry Pi Imager)
+<em>These steps are copied from the original README, with the same images.</em>
+
+<div align="center">
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto1.png" width="400" />
+
+Install Raspberry Pi Imager
+
+---
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto2.png" width="400" />
+
+Select Raspberry Pi Zero 2 W
+
+---
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto3.png" width="400" />
+
+Go in Raspberry Pi OS (other)
+
+---
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto4.png" width="400" />
+
+Select Raspberry Pi OS Lite (32-bit)
+
+---
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto5.png" width="400" />
+
+Select your SD card
+
+---
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto6.png" width="400" />
+
+Change settings to configure user and enable SSH
+
+---
+
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto7.png" width="400" /><br/>
+<img src="https://github.com/7h30th3r0n3/Raspyjack/blob/main/github-img/img-tuto/tuto8.png" width="400" />
+
+Set username and password and enable SSH
+
+</div>
+
+You can now connect via SSH:
+```bash
+ssh raspyjack@<IP>
+```
+
+---
+
+## 🛠 Part 2: Install RaspyJack
+Run as root (RaspyJack expects `/root/Raspyjack`).
 
 ```bash
-git clone https://github.com/7h30th3r0n3/Raspyjack.git /root/Raspyjack
-cd /root/Raspyjack
+sudo apt install git
+sudo su
+cd /root
+git clone https://github.com/7h30th3r0n3/raspyjack.git
+mv raspyjack Raspyjack
+cd Raspyjack
 chmod +x install_raspyjack.sh
 sudo ./install_raspyjack.sh
+sudo reboot
 ```
 
-The installer is idempotent — safe to run multiple times. Run `sudo ./install_raspyjack.sh --update` to update without reinstalling everything.
+The installer will ask which LCD screen you have:
+- **1) ST7735_128** — Waveshare 1.44" 128x128 (original)
+- **2) ST7789_240** — Waveshare 1.3" 240x240
 
-## What the installer does
+You can change the screen type later from the LCD menu: **Payload → Utilities → display_selector**
 
-### 1. System packages
+Note: depending on how the repo is downloaded, the folder name can differ. Make sure the directory is `/root/Raspyjack`.
 
-Core packages installed via apt:
+---
 
-| Category | Packages |
-|----------|----------|
-| Python | python3, python3-pip, python3-scapy, python3-netifaces, python3-serial, python3-spidev, python3-pil, python3-numpy, python3-cryptography, python3-requests, python3-websockets, python3-evdev, python3-bluez |
-| Network tools | nmap, ncat, tcpdump, tshark, arp-scan, dsniff, ettercap-text-only |
-| WiFi | aircrack-ng, wireless-tools, wpasupplicant, iw, hostapd, dnsmasq-base, reaver |
-| SDR | rtl-sdr, rtl-433 (CardputerZero) |
-| Audio/Video | ffmpeg, yt-dlp, alsa-utils |
-| GPS | gpsd, gpsd-clients |
-| Radio | direwolf, multimon-ng |
-| Torrent | transmission-daemon, transmission-cli |
-| Other | git, i2c-tools, john, sshpass, bridge-utils, unzip |
-
-### 2. Kismet (from official repo)
-
-Kismet is installed from the [official Kismet repository](https://www.kismetwireless.net/packages/) for Debian trixie:
+## 🔄 Update
+⚠️ Back up your loot before updating.
 
 ```bash
-wget -O - https://www.kismetwireless.net/repos/kismet-release.gpg.key | gpg --dearmor | sudo tee /usr/share/keyrings/kismet-archive-keyring.gpg
-echo "deb [signed-by=...] https://www.kismetwireless.net/repos/apt/release/trixie trixie main" | sudo tee /etc/apt/sources.list.d/kismet.list
-sudo apt install kismet
+sudo su
+cd /root
+rm -rf Raspyjack
+git clone https://github.com/7h30th3r0n3/raspyjack.git
+mv raspyjack Raspyjack
+sudo reboot
 ```
 
-A RaspyJack-specific config is created at `/etc/kismet/kismet_raspyjack.conf` (binds to localhost:2501).
+---
 
-### 3. dump1090 (compiled from source)
+## 📡 Part 3: WiFi Attack Setup (Optional)
+**WiFi attacks require a USB WiFi dongle (monitor mode).**
 
-[dump1090-fa](https://github.com/flightaware/dump1090) is compiled for ADS-B aircraft tracking:
+1. Plug in USB WiFi dongle (see hardware requirements).
+2. Run **WiFi Manager** from the RaspyJack menu.
+3. Configure WiFi profiles for auto-connect.
+4. Test interface switching between wlan0/wlan1.
+5. Run deauth attacks on target networks.
 
+Quick test:
 ```bash
-git clone --depth 1 https://github.com/flightaware/dump1090
-cd dump1090 && make BLADERF=no HACKRF=no LIMESDR=no
-sudo cp dump1090 /usr/local/bin/
+cd /root/Raspyjack/payloads
+python3 fast_wifi_switcher.py
 ```
-
-### 4. RTL-SDR driver (Osmocom)
-
-For RTL-SDR Blog V4 support, the [Osmocom librtlsdr](https://gitea.osmocom.org/sdr/rtl-sdr) is built from source, replacing the Debian package. This also works with generic RTL-SDR clones.
-
-### 5. Python packages (pip)
-
-```bash
-pip3 install --break-system-packages sgp4 smbus2
-```
-
-- `sgp4` — Satellite orbit prediction (Meteor receiver)
-- `smbus2` — I2C bus access
-
-### 6. CardputerZero extras
-
-On CardputerZero (auto-detected): mpv, chocolate-doom, freedoom, xvfb, xdotool, bluez-alsa-utils
-
-## Post-install
-
-The installer configures:
-- SPI and I2C enabled
-- UART enabled
-- DVB kernel module blacklisted (for RTL-SDR)
-- Systemd services: raspyjack, raspyjack-webui, raspyjack-device
-
-## CardputerZero-specific config
-
-For optimal RAM on CZ, add to `/boot/firmware/config.txt`:
-```
-gpu_mem=16
-dtoverlay=miniuart-bt
-```
-
-The `miniuart-bt` overlay frees ttyAMA0 for the GNSS module (Cap LoRa+GPS). A udev rule auto-enables `ext_5v_out` at boot to power the cap.

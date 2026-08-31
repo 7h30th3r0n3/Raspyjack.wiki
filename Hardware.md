@@ -1,69 +1,103 @@
-# Hardware
+<div align="center">
 
-## Supported Platforms
+# 🧱 Hardware
 
-| Platform | Display | Status |
-|----------|---------|--------|
-| **M5Stack CardputerZero v5** | 320x170 SPI LCD + TCA8418 keyboard | Primary target |
-| **Raspberry Pi 3B+** | ST7735 128x128 SPI LCD | Supported |
-| **Raspberry Pi 4** | ST7735 128x128 SPI LCD | Supported |
-| **Raspberry Pi 5** | ST7735 128x128 SPI LCD | Supported |
 
-## CardputerZero v5 Specs
+---
 
-- **SoC:** Raspberry Pi Compute Module 0 (BCM2710, quad-core ARM Cortex-A53)
-- **RAM:** 512MB (462MB usable with `gpu_mem=16`)
-- **Display:** 320x170 IPS LCD (SPI)
-- **Keyboard:** TCA8418 matrix keyboard (I2C)
-- **Audio:** ES8389 codec (I2S) with built-in microphone and speaker
-- **Battery:** Fuel gauge BQ27220
-- **IMU:** BMI270 + BMM150
-- **Connectivity:** WiFi (onboard), Bluetooth (onboard), USB-C hub
-- **GPIO:** IR TX/RX, SPI (for HAT caps), I2C, UART
+## ✅ Required Hardware
+<table>
+  <tr>
+    <th>Item</th>
+    <th>Description</th>
+    <th>Buy</th>
+  </tr>
+  <tr>
+    <td><strong>Waveshare 1.44" LCD HAT (original bigger)</strong></td>
+    <td>SPI TFT 128x128 + joystick + 3 buttons</td>
+    <td>
+      <a href="https://s.click.aliexpress.com/e/_c3HTOQQn">Buy</a><br/>
+      <a href="https://s.click.aliexpress.com/e/_EwDqSv4">Buy</a>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Waveshare 1.3" LCD HAT</strong> (higher resolution but smaller)</td>
+    <td>SPI TFT ST7789 240x240 + joystick + 3 buttons</td>
+    <td>
+      <a href="https://s.click.aliexpress.com/e/_c3j1Wy4N">Buy</a>
+    </td>
+  </tr>
+  <tr>
+  <tr>
+    <td><strong>Raspberry Pi Zero 2 WH</strong></td>
+    <td>Quad-core 1 GHz, 512 MB RAM – super compact</td>
+    <td><a href="https://s.click.aliexpress.com/e/_omuGisy">Buy</a></td>
+  </tr>
+  <tr>
+    <td><strong>RPI 0W + Waveshare Ethernet/USB HUB HAT</strong></td>
+    <td>3 USB + 1 Ethernet</td>
+    <td><a href="https://s.click.aliexpress.com/e/_oDK0eYc">Buy</a></td>
+  </tr>
+  <tr>
+    <td><strong>Alternative: Dual Ethernet/USB HUB HAT</strong></td>
+    <td>2 USB + 2 Ethernet</td>
+    <td><a href="https://s.click.aliexpress.com/e/_oCX3pUA">Buy</a></td>
+  </tr>
+</table>
 
-## Hardware Expansion (Caps & HATs)
+---
 
-### Cap CC1101+NFC
+## ➕ Other Hardware (Not Mandatory)
+<table>
+  <tr>
+    <th>Item</th>
+    <th>Description</th>
+    <th>Buy</th>
+  </tr>
+  <tr>
+    <td><strong>Raspberry Pi 4 Model B</strong> (4 GB)</td>
+    <td>Quad-core 1.5 GHz, full-size HDMI, GigE LAN</td>
+    <td><a href="https://s.click.aliexpress.com/e/_oFOHQdm">Buy</a></td>
+  </tr>
+  <tr>
+    <td><strong>Raspberry Pi 5</strong> (8 GB)</td>
+    <td>Quad-core Cortex-A76 2.4 GHz, PCIe 2.0 x1</td>
+    <td><a href="https://s.click.aliexpress.com/e/_oC6NEZe">Buy</a></td>
+  </tr>
+</table>
 
-- **CC1101** Sub-GHz transceiver (300-928 MHz) on SPI
-- **ST25R3916** NFC reader/writer (13.56 MHz) on SPI
-- Provides: Sub-GHz TX/RX (112 protocols), NFC MIFARE/EMV/NDEF/emulation
-- Driver: `payloads/_cc1101_driver.py`, `payloads/_st25r_driver.py`
+<p><em>Note:</em> Raspberry Pi 5 is not fully tested yet. Feedback is welcome.</p>
 
-### Cap LoRa-1262+GPS
+---
 
-- **SX1262** LoRa transceiver (868-923 MHz)
-- **ATGM336H** GNSS receiver (GPS/Galileo/GLONASS/BeiDou)
-- GNSS on UART (`/dev/ttyAMA0` at 115200 bps)
-- Requires `ext_5v_out` enabled (auto-configured via udev rule)
-- Requires `dtoverlay=miniuart-bt` in config.txt (moves BT to mini-UART, frees ttyAMA0)
-- Driver: `payloads/_gps_helper.py`
+## 📡 WiFi Attack Requirements
+<strong>Important:</strong> The onboard Raspberry Pi WiFi (Broadcom 43430) cannot be used for WiFi attacks.
 
-### RTL-SDR
+<table>
+  <tr>
+    <th>Dongle</th>
+    <th>Chipset</th>
+    <th>Monitor Mode</th>
+  </tr>
+  <tr>
+    <td><strong>Alfa AWUS036ACH</strong></td>
+    <td>Realtek RTL8812AU</td>
+    <td>✅ Full support</td>
+  </tr>
+  <tr>
+    <td><strong>TP-Link TL-WN722N v1</strong></td>
+    <td>Atheros AR9271</td>
+    <td>✅ Full support</td>
+  </tr>
+  <tr>
+    <td><strong>Panda PAU09</strong></td>
+    <td>Realtek RTL8812AU</td>
+    <td>✅ Full support</td>
+  </tr>
+</table>
 
-- **RTL-SDR Blog V4/V4L** — Requires Osmocom librtlsdr driver (auto-installed)
-- **Generic RTL2832U clones** — Work with standard librtlsdr
-- Auto-detection and gain adjustment per model via `payloads/sdr/_sdr_core.py`
-- ADS-B uses `dump1090` (compiled from source during install)
-
-### External NFC Tools
-
-- **Proxmark3 Easy/RDV4** — USB, drivers in `payloads/nfc_rfid/pm3_*.py`
-- **Chameleon Ultra** — USB, drivers in `payloads/nfc_rfid/cu_*.py`
-- **ACR122U / PN532** — USB/I2C, via `payloads/nfc_rfid/_nfc_driver.py`
-
-### WiFi Dongles
-
-Monitor mode required for wardriving and WiFi attacks. Tested chipsets:
-- RTL8812AU (Alfa AWUS036ACH)
-- MT7612U (Alfa AWUS036ACHM/ACM)
-- AR9271 (TP-Link TL-WN722N v1)
-
-## Memory Optimization
-
-The CardputerZero v5 ships with a 256/256 MB ARM/GPU split. Add `gpu_mem=16` to `/boot/firmware/config.txt` to get 462MB usable RAM. Camera and HDMI payloads won't work at this setting.
-
-| Setting | ARM RAM | GPU | Camera/HDMI |
-|---------|---------|-----|-------------|
-| Default | 227 MB | 256 MB | Yes |
-| `gpu_mem=16` | 462 MB | 16 MB | No |
+<ul>
+  <li>Deauth attacks on 2.4 GHz and 5 GHz networks</li>
+  <li>Multi-target attacks with interface switching</li>
+  <li>Automatic USB dongle detection and setup</li>
+</ul>
