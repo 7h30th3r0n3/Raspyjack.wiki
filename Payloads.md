@@ -518,6 +518,78 @@ All games use the D-pad for movement, OK to start/action, KEY1 to restart, KEY3 
 
 ---
 
+
+---
+
+## 📶 NFC / RFID (26)
+
+NFC payloads require the **Cap CC1101+NFC HAT** (ST25R3916) or external readers (Proxmark3, Chameleon Ultra, ACR122U, PN532).
+
+<table align="center">
+  <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
+  <tr><td>cap_flipper_nfc</td><td>Flipper Zero-style NFC — Read, Saved, Emulate, EMV, Write NDEF. MIFARE Classic 1K/4K, Ultralight, NTAG, EMV contactless. Flipper .nfc format save/load</td><td>Cap CC1101+NFC HAT</td></tr>
+  <tr><td>nfc_emv</td><td>EMV contactless reader — PAN, expiry, name, AID, country, currency, PIN tries, ATC, transaction logs. 47 AIDs (Visa, MC, CB, Amex, JCB)</td><td>NFC reader</td></tr>
+  <tr><td>nfc_cloner</td><td>Clone MIFARE Classic, Ultralight, Magic cards</td><td>NFC reader</td></tr>
+  <tr><td>nfc_bruteforce</td><td>MIFARE Classic key brute-force with default + extended dictionaries</td><td>NFC reader</td></tr>
+  <tr><td>nfc_crack</td><td>MIFARE Classic key recovery using Crypto1 vulnerabilities</td><td>NFC reader</td></tr>
+  <tr><td>nfc_scanner</td><td>Continuous NFC scan — detect all cards in range</td><td>NFC reader</td></tr>
+  <tr><td>nfc_reader</td><td>Basic NFC reader — UID, ATQA, SAK, card type</td><td>NFC reader</td></tr>
+  <tr><td>nfc_saved</td><td>Browse, view, delete saved NFC card dumps</td><td>—</td></tr>
+  <tr><td>nfc_ndef_writer</td><td>Write NDEF records: URL, Text, WiFi config</td><td>NFC reader</td></tr>
+  <tr><td>nfc_amiibo</td><td>Read and clone Nintendo Amiibo NFC figures</td><td>NFC reader</td></tr>
+  <tr><td>nfc_hotel</td><td>Hotel key card reader — room, dates, access zones</td><td>NFC reader</td></tr>
+  <tr><td>nfc_transport</td><td>Transport card reader — Navigo, Oyster, transit</td><td>NFC reader</td></tr>
+  <tr><td>nfc_magic</td><td>Detect and configure Magic/Gen1a/Gen2 UID-writable cards</td><td>NFC reader</td></tr>
+  <tr><td>nfc_format</td><td>Format NFC cards (wipe, reset to factory)</td><td>NFC reader</td></tr>
+  <tr><td>nfc_fuzzer</td><td>NFC APDU fuzzer — custom APDU commands</td><td>NFC reader</td></tr>
+  <tr><td>cu_autopwn</td><td>Chameleon Ultra auto attack — detect, crack, clone</td><td>Chameleon Ultra</td></tr>
+  <tr><td>cu_clone</td><td>Quick clone to Chameleon Ultra slot</td><td>Chameleon Ultra</td></tr>
+  <tr><td>cu_slot_manager</td><td>Manage emulation slots</td><td>Chameleon Ultra</td></tr>
+  <tr><td>cu_lf_reader</td><td>125kHz LF reader (EM4100, T5577)</td><td>Chameleon Ultra</td></tr>
+  <tr><td>cu_battery</td><td>Dashboard — battery, firmware, status</td><td>Chameleon Ultra</td></tr>
+  <tr><td>pm3_autopwn</td><td>Proxmark3 auto attack — detect and crack</td><td>Proxmark3</td></tr>
+  <tr><td>pm3_sniff</td><td>NFC/RFID sniffer — capture reader-card comms</td><td>Proxmark3</td></tr>
+  <tr><td>pm3_lf_reader</td><td>125kHz LF reader (EM4100, HID, Indala)</td><td>Proxmark3</td></tr>
+  <tr><td>pm3_lf_clone</td><td>Clone LF cards via T5577</td><td>Proxmark3</td></tr>
+  <tr><td>pm3_lf_brute</td><td>LF brute-force attack</td><td>Proxmark3</td></tr>
+  <tr><td>pm3_iclass</td><td>HID iCLASS reader and attack</td><td>Proxmark3</td></tr>
+</table>
+
+---
+
+## 📻 SDR (10)
+
+SDR payloads require a **USB RTL-SDR dongle** (V4, V4L, or clone). Driver auto-installed. Dependencies auto-installed on first launch.
+
+<table align="center">
+  <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
+  <tr><td>cap_flipper_subghz</td><td>Flipper-style Sub-GHz — Read, Read RAW, Saved, Decode .sub, Freq Analyzer, Add Manually, Bruteforce. 112 protocols, TX via C native + FIFO + gpiod</td><td>Cap CC1101+NFC HAT</td></tr>
+  <tr><td>cc1101_chat</td><td>Sub-GHz P2P chat on 433/868 MHz</td><td>Cap CC1101+NFC HAT</td></tr>
+  <tr><td>sdr_adsb</td><td>ADS-B aircraft tracker — 1090 MHz, dump1090, aircraft DB + route lookup. WebUI radar map</td><td>RTL-SDR, dump1090</td></tr>
+  <tr><td>sdr_aprs</td><td>APRS station tracker — 144.8 MHz, direwolf, station map with distances</td><td>RTL-SDR, direwolf</td></tr>
+  <tr><td>sdr_meteor</td><td>Meteor M2/NOAA satellite receiver — pass prediction (SGP4), LRPT capture via satdump</td><td>RTL-SDR, satdump, sgp4</td></tr>
+  <tr><td>sdr_pocsag</td><td>POCSAG/FLEX pager decoder — 466 MHz, rtl_fm + multimon-ng</td><td>RTL-SDR, multimon-ng</td></tr>
+  <tr><td>sdr_scanner</td><td>Radio scanner — FM/AM/Air bands, real-time audio + waterfall</td><td>RTL-SDR</td></tr>
+  <tr><td>sdr_subghz</td><td>Sub-GHz analyzer — rtl_433, decode 433/868 MHz ISM sensors and remotes</td><td>RTL-SDR, rtl_433</td></tr>
+  <tr><td>sdr_suite</td><td>Full SDR radio — waterfall, spectrum, tuning, zoom, bookmarks, recording. FM/AM/SSB/CW</td><td>RTL-SDR</td></tr>
+  <tr><td>sdr_replay</td><td>SDR capture and replay via rpitx</td><td>RTL-SDR, rpitx</td></tr>
+</table>
+
+---
+
+## 🤖 AI (5)
+
+AI payloads use on-device inference (TFLite, Whisper). No cloud required.
+
+<table align="center">
+  <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
+  <tr><td>birdnet</td><td>BirdNET Live — real-time bird species ID from mic audio, TFLite model (6K species), confidence scores</td><td>~120MB free RAM, mic</td></tr>
+  <tr><td>speech_to_text</td><td>Real-time speech transcription using Whisper</td><td>mic</td></tr>
+  <tr><td>voice_journal</td><td>Record and transcribe voice notes</td><td>mic</td></tr>
+  <tr><td>network_anomaly</td><td>AI-based network anomaly detection</td><td>—</td></tr>
+  <tr><td>object_detector</td><td>Real-time object detection from camera (TFLite)</td><td>Camera (IMX219)</td></tr>
+</table>
+
 ## 📝 Examples (1)
 
 <table align="center">
