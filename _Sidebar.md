@@ -1,32 +1,30 @@
-**RaspyJack Wiki**
+**[Home](Home)**
 
 ---
 
 **Getting Started**
-- [Home](Home)
-- [Installation](Installation)
-- [Hardware](Hardware)
+- [[Installation]]
+- [[Hardware]]
+- [[Compatible Hardware]]
+- [[Keymap and UI]]
+- [[Menu Overview]]
 
-**Using RaspyJack**
-- [Keymap and UI](Keymap-and-UI)
-- [Menu Overview](Menu-Overview)
-- [WiFi Manager](WiFi-Manager)
+**Features**
+- [[Payloads]]
+- [[Sub-GHz CC1101]]
+- [[NFC EMV]]
+- [[SDR Suite]]
+- [[WebUI Features]]
 
-**Payloads**
-- [Payloads](Payloads)
-
-**Built-in Tools**
-- [Nmap Scan](Nmap-Scan)
-- [Responder](Responder)
-- [Reverse Shell](Reverse-Shell)
-- [MITM and Sniff](MITM-and-Sniff)
-- [DNS Spoofing](DNS-Spoofing)
-- [Network Info](Network-Info)
-
-**Utilities**
-- [Read Files](Read-Files)
-- [Discord Webhook](Discord-Webhook)
-- [Other Features](Other-Features)
-
-**Reference**
-- [File Structure](File-Structure)
+**Guides**
+- [[WiFi Manager]]
+- [[Nmap Scan]]
+- [[Responder]]
+- [[MITM and Sniff]]
+- [[DNS Spoofing]]
+- [[Reverse Shell]]
+- [[Read Files]]
+- [[Network Info]]
+- [[Discord Webhook]]
+- [[File Structure]]
+- [[Other Features]]
