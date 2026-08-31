@@ -23,7 +23,7 @@ Tested hardware that extends RaspyJack capabilities. These are affiliate links â
 
 | Cap | Chip | Features | Link |
 |-----|------|----------|------|
-| **Cap CC1101+NFC** | CC1101 + ST25R3916 | Sub-GHz TX/RX (112 protocols) + NFC (MIFARE, EMV, NDEF, emulation) | [M5Stack](https://shop.m5stack.com/products/cap-cc1101-nfc-for-cardputer-adv?ref=7h30th3r0n3) |
+| **Cap CC1101+NFC** | CC1101 + ST25R3916 | Sub-GHz TX/RX (112 protocols) + NFC (MIFARE, EMV, NDEF, emulation) | [M5Stack](https://shop.m5stack.com/products/cap-cc1101-nfc-for-cardputer?ref=7h30th3r0n3) |
 | **Cap LoRa-1262+GPS** | SX1262 + ATGM336H | LoRa 868/915MHz + GNSS (GPS/Galileo/GLONASS/BeiDou) | [M5Stack](https://shop.m5stack.com/products/cap-lora-1262-for-cardputer-adv-sx1262-atgm336h?ref=7h30th3r0n3) |
 
 ---
