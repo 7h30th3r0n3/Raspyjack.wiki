@@ -8,9 +8,14 @@ Tested hardware that extends RaspyJack capabilities. These are affiliate links �
 
 | Device | Description | Link |
 |--------|-------------|------|
-| **M5Stack CardputerZero** | Main device — Raspberry Pi CM0 with keyboard, LCD, battery | [M5Stack](https://shop.m5stack.com/products/m5stack-cardputer-zero?ref=7h30th3r0n3) |
-| **Raspberry Pi 3B+** | Quad-core 1 GHz | [AliExpress](https://s.click.aliexpress.com/e/_c4k1RESn) |
-| **Raspberry Pi 4B** | Quad-core 1.5 GHz, 4GB | [AliExpress](https://s.click.aliexpress.com/e/_oFOHQdm) |
+| **Raspberry Pi Zero 2 WH** | Quad-core 1 GHz, 512 MB RAM — main board | [AliExpress](https://s.click.aliexpress.com/e/_omuGisy) |
+| **Waveshare 1.44" LCD HAT** | SPI TFT ST7735 128x128 + joystick + 3 buttons | [AliExpress](https://s.click.aliexpress.com/e/_c3HTOQQn) |
+| **Waveshare 1.3" LCD HAT** | SPI TFT ST7789 240x240 + joystick + 3 buttons | [AliExpress](https://s.click.aliexpress.com/e/_c3j1Wy4N) |
+| **RPI 0W + Ethernet/USB HUB HAT** | 3 USB + 1 Ethernet | [AliExpress](https://s.click.aliexpress.com/e/_oDK0eYc) |
+| **Alternative: Dual Ethernet/USB HUB HAT** | 2 USB + 2 Ethernet | [AliExpress](https://s.click.aliexpress.com/e/_oCX3pUA) |
+| **M5Stack CardputerZero** | All-in-one — Pi CM0 + keyboard + LCD + battery | [M5Stack](https://shop.m5stack.com/products/m5stack-cardputer-zero?ref=7h30th3r0n3) |
+| **Raspberry Pi 3B+** | Alternative — Quad-core 1 GHz | [AliExpress](https://s.click.aliexpress.com/e/_c4k1RESn) |
+| **Raspberry Pi 4B** | Alternative — Quad-core 1.5 GHz, 4GB | [AliExpress](https://s.click.aliexpress.com/e/_oFOHQdm) |
 
 ---
 
@@ -33,18 +38,6 @@ Tested hardware that extends RaspyJack capabilities. These are affiliate links �
 | **Nooelec NESDR Smart** | 25 MHz - 1.7 GHz | TCXO, aluminium | All SDR payloads | |
 
 > **Note:** The Osmocom driver is auto-installed for V4 support. Generic clones also work out of the box.
-
----
-
-## SDR Antennas
-
-| Antenna | Frequency | Use Case | Link |
-|---------|-----------|----------|------|
-| **1090 MHz ADS-B Antenna** | 1090 MHz | Aircraft tracking | |
-| **Telescopic Wideband** | 25-1700 MHz | General SDR usage | |
-| **137 MHz V-Dipole** | 137 MHz | NOAA/Meteor satellite reception | |
-| **433 MHz SMA** | 433 MHz | Sub-GHz, ISM, remotes | |
-| **868 MHz LoRa** | 868 MHz | LoRa, Meshtastic | |
 
 ---
 
