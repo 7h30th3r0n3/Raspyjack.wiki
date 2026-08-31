@@ -48,7 +48,7 @@ Tested hardware that extends RaspyJack capabilities. These are affiliate links â
 | **Proxmark3 Easy** | RFID/NFC 125kHz + 13.56MHz, sniff, clone, brute | PM3 payloads | [AliExpress](https://s.click.aliexpress.com/e/_c30rTC9h) |
 | **Proxmark3 RDV4** | Pro version, long range antenna | PM3 payloads | [AliExpress](https://s.click.aliexpress.com/e/_c30rTC9h) |
 | **Chameleon Ultra** | NFC emulation multi-slot, Crypto1 attacks | Chameleon payloads | [AliExpress](https://s.click.aliexpress.com/e/_c3iQ8vrt) |
-| **ACR122U** | USB NFC reader, ISO14443 | NFC read/write | |
+| **ACR122U** | USB NFC reader, ISO14443 | NFC read/write | [AliExpress](https://s.click.aliexpress.com/e/_c3OWlt5N) |
 | **PN532 Module** | NFC reader/writer I2C/SPI/UART | NFC payloads | [AliExpress](https://s.click.aliexpress.com/e/_c4M9rMUn) |
 
 ---
