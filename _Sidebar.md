@@ -13,7 +13,22 @@
 - [WiFi Manager](WiFi-Manager)
 
 **Payloads**
-- [Payloads](Payloads)
+- [All Payloads](Payloads)
+  - [WiFi (18)](Payloads#-wifi-18)
+  - [Network (34)](Payloads#-network-34)
+  - [Credentials (12)](Payloads#-credentials-12)
+  - [Bluetooth (7)](Payloads#-bluetooth-7)
+  - [USB (6)](Payloads#-usb-6)
+  - [Exfiltration (11)](Payloads#-exfiltration-11)
+  - [Evasion (6)](Payloads#-evasion-6)
+  - [Remote Access (9)](Payloads#-remote-access-9)
+  - [Reconnaissance (46)](Payloads#-reconnaissance-46)
+  - [Utilities (49)](Payloads#-utilities-49)
+  - [Hardware (7)](Payloads#-hardware-7)
+  - [Games (25)](Payloads#-games-25)
+  - [NFC / RFID (26)](Payloads#-nfc--rfid-26)
+  - [SDR (10)](Payloads#-sdr-10)
+  - [AI (5)](Payloads#-ai-5)
 
 **Built-in Tools**
 - [Nmap Scan](Nmap-Scan)
