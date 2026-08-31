@@ -53,21 +53,6 @@ Tested hardware that extends RaspyJack capabilities. These are affiliate links â
 
 ---
 
-## WiFi Dongles
-
-| Device | Chipset | Monitor Mode | Tested Payloads | Link |
-|--------|---------|-------------|-----------------|------|
-| **Alfa AWUS036ACH** | RTL8812AU | Yes | Wardriving, Deauth, Evil Twin | |
-| **Alfa AWUS036ACHM** | MT7612U | Yes | Wardriving, Monitor | |
-| **Alfa AWUS036ACM** | MT7612U | Yes | Wardriving, Deauth | |
-| **TP-Link TL-WN722N v1** | AR9271 | Yes | Wardriving, Deauth | |
-
-> **Important:** A monitor mode dongle is required for wardriving and WiFi attacks. The built-in CZ WiFi does not support monitor mode.
-
----
-
----
-
 ## GPS / GNSS
 
 | Device | Chip | Features | Link |
