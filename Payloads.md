@@ -2882,72 +2882,489 @@ All dependencies are installed automatically by `install_raspyjack.sh`. Key pack
 
 ---
 
-### 📶 NFC / RFID (26)
+---
 
-NFC payloads require the **Cap CC1101+NFC HAT** (ST25R3916) or an external reader (Proxmark3, Chameleon Ultra, ACR122U, PN532).
+### 📶 NFC / RFID Payloads
 
-<table align="center">
-  <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
-  <tr><td>cap_flipper_nfc</td><td>Flipper Zero-style NFC interface — Read, Saved, Emulate, EMV, Write NDEF, Ultralight. Supports MIFARE Classic 1K/4K, Ultralight, NTAG, EMV contactless. Save/load in Flipper .nfc format</td><td>Cap CC1101+NFC HAT</td></tr>
-  <tr><td>nfc_reader</td><td>Basic NFC card reader — detect card type, UID, ATQA, SAK</td><td>NFC reader</td></tr>
-  <tr><td>nfc_emv</td><td>EMV contactless reader — PAN, expiry, cardholder name, AID, country, currency, PIN tries, ATC, transaction logs. Supports Visa, Mastercard, CB, Amex, JCB (47 AIDs)</td><td>NFC reader</td></tr>
-  <tr><td>nfc_cloner</td><td>Clone NFC cards (MIFARE Classic, Ultralight, Magic cards)</td><td>NFC reader</td></tr>
-  <tr><td>nfc_bruteforce</td><td>MIFARE Classic key brute-force with default + extended key dictionaries</td><td>NFC reader</td></tr>
-  <tr><td>nfc_crack</td><td>MIFARE Classic key recovery using Crypto1 vulnerabilities</td><td>NFC reader</td></tr>
-  <tr><td>nfc_scanner</td><td>Continuous NFC scan — detect and display all cards in range</td><td>NFC reader</td></tr>
-  <tr><td>nfc_saved</td><td>Browse, view, delete saved NFC card dumps</td><td>—</td></tr>
-  <tr><td>nfc_ndef_writer</td><td>Write NDEF records: URL, Text, WiFi config to NFC tags</td><td>NFC reader</td></tr>
-  <tr><td>nfc_amiibo</td><td>Read and clone Nintendo Amiibo NFC figures</td><td>NFC reader</td></tr>
-  <tr><td>nfc_hotel</td><td>Hotel key card reader — extract room number, dates, access zones</td><td>NFC reader</td></tr>
-  <tr><td>nfc_transport</td><td>Transport card reader — Navigo, Oyster, transit cards</td><td>NFC reader</td></tr>
-  <tr><td>nfc_magic</td><td>Detect and configure Magic/Gen1a/Gen2 cards (UID writable)</td><td>NFC reader</td></tr>
-  <tr><td>nfc_format</td><td>Format NFC cards (wipe data, reset to factory)</td><td>NFC reader</td></tr>
-  <tr><td>nfc_fuzzer</td><td>NFC APDU fuzzer — send custom APDU commands for testing</td><td>NFC reader</td></tr>
-  <tr><td>cu_autopwn</td><td>Chameleon Ultra automatic attack — detect, crack, clone in one step</td><td>Chameleon Ultra</td></tr>
-  <tr><td>cu_clone</td><td>Quick clone NFC card to Chameleon Ultra slot</td><td>Chameleon Ultra</td></tr>
-  <tr><td>cu_slot_manager</td><td>Manage Chameleon Ultra emulation slots</td><td>Chameleon Ultra</td></tr>
-  <tr><td>cu_lf_reader</td><td>Chameleon Ultra 125kHz LF card reader (EM4100, T5577)</td><td>Chameleon Ultra</td></tr>
-  <tr><td>cu_battery</td><td>Chameleon Ultra dashboard — battery, firmware, status</td><td>Chameleon Ultra</td></tr>
-  <tr><td>pm3_autopwn</td><td>Proxmark3 automatic attack — detect and crack cards</td><td>Proxmark3</td></tr>
-  <tr><td>pm3_sniff</td><td>Proxmark3 NFC/RFID sniffer — capture reader-card communication</td><td>Proxmark3</td></tr>
-  <tr><td>pm3_lf_reader</td><td>Proxmark3 125kHz LF reader (EM4100, HID, Indala)</td><td>Proxmark3</td></tr>
-  <tr><td>pm3_lf_clone</td><td>Clone LF cards with Proxmark3 (T5577 writable cards)</td><td>Proxmark3</td></tr>
-  <tr><td>pm3_lf_brute</td><td>Proxmark3 LF brute-force attack</td><td>Proxmark3</td></tr>
-  <tr><td>pm3_iclass</td><td>Proxmark3 HID iCLASS reader and attack</td><td>Proxmark3</td></tr>
-</table>
+<details align="center">
+<summary><b>cap_flipper_nfc</b> — Flipper Zero-style NFC interface (ST25R3916)</summary>
+
+| | |
+|---|---|
+| **Usage** | Full NFC suite: Read, Saved, Emulate, EMV, Write NDEF. Supports MIFARE Classic 1K/4K, Ultralight, NTAG, EMV contactless cards |
+| **Why** | All-in-one NFC tool matching Flipper Zero capabilities on the CardputerZero |
+| **When** | NFC card analysis, cloning badges, reading bank cards, writing NDEF tags |
+| **How** | ST25R3916 via SPI, ISO14443A, Crypto1 auth for MIFARE, ISO14443-4 for EMV. Save/load in Flipper .nfc format |
+| **Config** | Requires Cap CC1101+NFC HAT |
+</details>
+
+<details align="center">
+<summary><b>nfc_reader</b> — Universal NFC card reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read and identify NFC cards — UID, ATQA, SAK, card type, NDEF content, hex dump |
+| **Why** | First step in NFC analysis: identify what you're dealing with |
+| **When** | Reconnaissance of unknown NFC cards |
+| **How** | Auto-detects PN532 (UART/I2C), ACR122U (USB), or Cap HAT (SPI). Reads ISO14443A |
+</details>
+
+<details align="center">
+<summary><b>nfc_emv</b> — Contactless bank card reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read contactless EMV cards: PAN, expiry, cardholder name, country, currency, PIN tries, ATC, transaction logs |
+| **Why** | EMV security testing and education — shows what data is exposed via contactless |
+| **When** | Payment security assessments, demonstrating contactless data exposure |
+| **How** | PPSE discovery → multi-AID scan (47 AIDs: Visa, MC, CB, Amex, JCB) → GPO → READ RECORD → log parsing. Fallback direct AID probing for cards that don't respond to PPSE |
+</details>
+
+<details align="center">
+<summary><b>nfc_cloner</b> — Clone NFC cards to blank cards</summary>
+
+| | |
+|---|---|
+| **Usage** | Load a saved dump and write it to a new MIFARE Classic or Ultralight card |
+| **Why** | Duplicate access badges for testing or backup |
+| **When** | Physical access control testing; badge duplication |
+| **How** | Browse saved dumps, select target, write all sectors. Detects Magic Gen1a/Gen2 cards for UID cloning |
+</details>
+
+<details align="center">
+<summary><b>nfc_crack</b> — MIFARE Classic key cracker</summary>
+
+| | |
+|---|---|
+| **Usage** | Brute-force MIFARE Classic sector keys with extended dictionary (~100 common keys) |
+| **Why** | Recover unknown keys to read/write protected sectors |
+| **When** | Access badge analysis where default keys don't work |
+| **How** | Dictionary attack with visual progress grid showing cracked/locked/active sectors |
+</details>
+
+<details align="center">
+<summary><b>nfc_bruteforce</b> — Advanced NFC key brute-force</summary>
+
+| | |
+|---|---|
+| **Usage** | Extended brute-force beyond dictionary: UID-derived keys, manufacturer patterns, incremental search |
+| **Why** | Find keys when standard dictionaries fail |
+| **When** | Stubborn MIFARE Classic cards with non-standard keys |
+| **How** | Generates candidate keys from UID transforms, common vendor patterns, then incremental. Per-sector targeting |
+</details>
+
+<details align="center">
+<summary><b>nfc_scanner</b> — Continuous NFC detection</summary>
+
+| | |
+|---|---|
+| **Usage** | Non-stop NFC scanning — logs all cards entering the field with type, UID, and EMV masked PAN |
+| **Why** | Passively monitor NFC activity, discover cards in the environment |
+| **When** | Reconnaissance; monitoring a doorway or desk for badges |
+| **How** | Continuous poll loop with history and CSV export |
+</details>
+
+<details align="center">
+<summary><b>nfc_saved</b> — NFC card dump manager</summary>
+
+| | |
+|---|---|
+| **Usage** | Browse, view, delete, and export saved NFC card dumps |
+| **Why** | Manage your collection of cloned/dumped cards |
+| **When** | After reading/cracking cards, before cloning |
+| **How** | Reads loot directory, displays card info, supports Flipper .nfc export format |
+</details>
+
+<details align="center">
+<summary><b>nfc_ndef_writer</b> — Write NDEF records to tags</summary>
+
+| | |
+|---|---|
+| **Usage** | Write URL, text, or WiFi config NDEF records to Ultralight/NTAG tags |
+| **Why** | Configure NFC tags for demos, rickrolls, WiFi sharing |
+| **When** | Preparing NFC tags for social engineering or convenience |
+| **How** | On-screen keyboard for input, NDEF TLV encoding, write to NTAG/Ultralight pages |
+</details>
+
+<details align="center">
+<summary><b>nfc_amiibo</b> — Nintendo Amiibo reader/cloner</summary>
+
+| | |
+|---|---|
+| **Usage** | Read and identify Nintendo Amiibo figures (NTAG215), clone to blank tags |
+| **Why** | Backup or duplicate Amiibo figures |
+| **When** | Gaming, Amiibo collection management |
+| **How** | Reads NTAG215, identifies character from database (top 50), full page dump for cloning |
+</details>
+
+<details align="center">
+<summary><b>nfc_hotel</b> — Hotel key card reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read hotel key cards using hospitality-specific key dictionaries |
+| **Why** | Analyze hotel access control systems (Assa Abloy, Dormakaba, Onity, Salto) |
+| **When** | Physical security assessments of hotel systems |
+| **How** | MIFARE Classic with vendor-specific key dictionaries targeting hospitality sectors |
+</details>
+
+<details align="center">
+<summary><b>nfc_transport</b> — Transit card reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read transit cards (Calypso/Navigo, DESFire-based transport) — contracts, counters, last events |
+| **Why** | Analyze public transport card data |
+| **When** | Transit system security research |
+| **How** | Calypso protocol support, environment/contract/event extraction |
+</details>
+
+<details align="center">
+<summary><b>nfc_magic</b> — Magic card detector</summary>
+
+| | |
+|---|---|
+| **Usage** | Detect magic card type: Gen1a, Gen2 (CUID), Gen3 (UFUID), Gen4 (GDM), or genuine |
+| **Why** | Know if a card can be UID-cloned before attempting |
+| **When** | Before cloning operations — choose the right blank card |
+| **How** | Sends backdoor commands specific to each generation to detect response |
+</details>
+
+<details align="center">
+<summary><b>nfc_format</b> — NFC card formatter</summary>
+
+| | |
+|---|---|
+| **Usage** | Erase/format NFC cards — wipe data, reset keys, clear NDEF |
+| **Why** | Prepare cards for cloning or reset to factory state |
+| **When** | Recycling cards, cleaning up after tests |
+| **How** | Writes default keys and zeros to all sectors |
+</details>
+
+<details align="center">
+<summary><b>nfc_fuzzer</b> — NFC APDU fuzzer</summary>
+
+| | |
+|---|---|
+| **Usage** | Interactive APDU terminal — send custom commands, decode responses, scan SFI/records |
+| **Why** | Explore unknown or proprietary NFC card applications |
+| **When** | Reverse engineering NFC protocols, finding undocumented features |
+| **How** | Manual hex APDU editor, template library, automatic SFI record scanner |
+</details>
+
+<details align="center">
+<summary><b>cu_autopwn</b> — Chameleon Ultra automatic attack</summary>
+
+| | |
+|---|---|
+| **Usage** | One-click MIFARE Classic attack: detect card, run darkside/nested/hardnested, full dump, load into slot |
+| **Why** | Fastest path from unknown card to cloned emulation |
+| **When** | Quick badge cloning in the field |
+| **How** | Chameleon Ultra hardware-accelerated Crypto1 attacks via serial. Batch key check → darkside → nested → dump |
+| **Config** | Requires Chameleon Ultra USB |
+</details>
+
+<details align="center">
+<summary><b>cu_clone</b> — Chameleon Ultra quick clone</summary>
+
+| | |
+|---|---|
+| **Usage** | Read a card and store it into a Chameleon slot for instant emulation |
+| **Why** | Clone and emulate badges in seconds |
+| **When** | Physical access testing; badge duplication |
+| **How** | Supports MIFARE Classic, Ultralight/NTAG, EM4100. 8 emulation slots |
+| **Config** | Requires Chameleon Ultra USB |
+</details>
+
+<details align="center">
+<summary><b>cu_slot_manager</b> — Chameleon Ultra slot manager</summary>
+
+| | |
+|---|---|
+| **Usage** | View and manage the 8 emulation slots — activate, enable/disable, switch reader/tag mode |
+| **Why** | Organize multiple cloned badges on one device |
+| **When** | Managing multiple access badges |
+| **How** | Serial commands to Chameleon Ultra for slot configuration |
+| **Config** | Requires Chameleon Ultra USB |
+</details>
+
+<details align="center">
+<summary><b>cu_lf_reader</b> — Chameleon Ultra LF reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read 125kHz badges (EM4100, HID Prox) using Chameleon Ultra |
+| **Why** | Read low-frequency access badges without a Proxmark3 |
+| **When** | Quick LF badge reconnaissance |
+| **How** | Single scan or continuous mode via Chameleon Ultra serial |
+| **Config** | Requires Chameleon Ultra USB |
+</details>
+
+<details align="center">
+<summary><b>cu_battery</b> — Chameleon Ultra dashboard</summary>
+
+| | |
+|---|---|
+| **Usage** | Device info: battery level, firmware version, slots overview |
+| **Why** | Monitor Chameleon Ultra health and configuration |
+| **When** | Before field operations — check battery and slot status |
+| **How** | Serial queries for device status |
+| **Config** | Requires Chameleon Ultra USB |
+</details>
+
+<details align="center">
+<summary><b>pm3_autopwn</b> — Proxmark3 automatic attack</summary>
+
+| | |
+|---|---|
+| **Usage** | Auto-crack MIFARE Classic keys using darkside/nested/hardnested on Proxmark3 |
+| **Why** | Leverage PM3 hardware for fastest Crypto1 cracking |
+| **When** | MIFARE Classic badge security assessments |
+| **How** | `hf mf autopwn` via PM3 client over USB serial |
+| **Config** | Requires Proxmark3 (Easy, RDV2, or RDV4) |
+</details>
+
+<details align="center">
+<summary><b>pm3_sniff</b> — Proxmark3 NFC/RFID sniffer</summary>
+
+| | |
+|---|---|
+| **Usage** | Passive sniffing of card-reader communications — capture auth sequences, extract keys |
+| **Why** | Eavesdrop on reader-card exchanges to recover keys without touching the card |
+| **When** | Covert key extraction near a reader |
+| **How** | HF sniff (13.56 MHz ISO14443A/MIFARE) or LF sniff (125 kHz HID/EM4100) via PM3 |
+| **Config** | Requires Proxmark3 |
+</details>
+
+<details align="center">
+<summary><b>pm3_lf_reader</b> — Proxmark3 LF reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read 125kHz badges: EM4100, HID, Indala, AWID |
+| **Why** | Identify LF badge type and extract card number/facility code |
+| **When** | LF access control reconnaissance |
+| **How** | `lf search` + protocol-specific reads via PM3 client |
+| **Config** | Requires Proxmark3 |
+</details>
+
+<details align="center">
+<summary><b>pm3_lf_clone</b> — Proxmark3 LF clone</summary>
+
+| | |
+|---|---|
+| **Usage** | Clone 125kHz badges (EM4100, HID, Indala) to T5577 writable cards |
+| **Why** | Duplicate low-frequency access badges |
+| **When** | Physical access testing with LF systems |
+| **How** | Browse saved LF dumps, write to blank T5577 via PM3, verify clone |
+| **Config** | Requires Proxmark3 + T5577 cards |
+</details>
+
+<details align="center">
+<summary><b>pm3_lf_brute</b> — Proxmark3 LF brute-force</summary>
+
+| | |
+|---|---|
+| **Usage** | Brute-force HID/EM4100 badge IDs by simulating each card number on the PM3 antenna |
+| **Why** | Find valid badge numbers for a known facility code |
+| **When** | Physical access testing when you know the FC but not the card number |
+| **How** | Iterates card numbers, simulates via PM3 LF antenna. Configurable FC, start/end range, HID/EM4100 mode |
+| **Config** | Requires Proxmark3 |
+</details>
+
+<details align="center">
+<summary><b>pm3_iclass</b> — Proxmark3 iCLASS reader</summary>
+
+| | |
+|---|---|
+| **Usage** | Read and dump HID iCLASS/PicoPass cards — CSN, config, credential blocks, Wiegand data |
+| **Why** | Analyze high-security HID iCLASS access control systems |
+| **When** | Assessments of iCLASS-based physical access control |
+| **How** | `hf iclass` commands via PM3 with default key attempts for full dump |
+| **Config** | Requires Proxmark3 (RDV4 recommended for iCLASS) |
+</details>
 
 ---
 
-### 📻 SDR (10)
+### 📻 SDR Payloads
 
-SDR payloads require a **USB RTL-SDR dongle** (V4, V4L, or generic clone). The driver is auto-installed. Dependencies are auto-installed on first launch.
+<details align="center">
+<summary><b>cap_flipper_subghz</b> — Sub-GHz Flipper Zero-style (CC1101)</summary>
 
-<table align="center">
-  <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
-  <tr><td>cap_flipper_subghz</td><td>Flipper Zero-style Sub-GHz — Read, Read RAW, Saved, Decode .sub, Freq Analyzer, Add Manually, Bruteforce, Radio Settings. 112 protocols (CAME, Nice FLO, Princeton, KeeLoq, vehicle keys, weather sensors, etc.). TX via C native + FIFO + gpiod</td><td>Cap CC1101+NFC HAT</td></tr>
-  <tr><td>cc1101_chat</td><td>Sub-GHz P2P chat using CC1101 — send/receive text messages on 433/868 MHz</td><td>Cap CC1101+NFC HAT</td></tr>
-  <tr><td>sdr_adsb</td><td>ADS-B aircraft tracker — decode Mode-S on 1090 MHz, display aircraft with callsign, altitude, speed, position. Uses dump1090 for V4 compatibility. WebUI radar map</td><td>RTL-SDR, dump1090 (auto-built)</td></tr>
-  <tr><td>sdr_aprs</td><td>APRS station tracker — decode APRS packets on 144.8 MHz via direwolf. Map display with station positions and distances</td><td>RTL-SDR, direwolf (auto-installed)</td></tr>
-  <tr><td>sdr_meteor</td><td>Meteor M2/NOAA satellite receiver — predict passes using TLE/SGP4, capture LRPT images via satdump. Map with orbit tracks and footprint</td><td>RTL-SDR, satdump, sgp4 (auto-installed)</td></tr>
-  <tr><td>sdr_pocsag</td><td>POCSAG/FLEX pager decoder — decode pager messages on 466 MHz via rtl_fm + multimon-ng</td><td>RTL-SDR, multimon-ng (auto-installed)</td></tr>
-  <tr><td>sdr_scanner</td><td>Radio scanner — scan FM/AM/Air bands with real-time audio playback and waterfall display</td><td>RTL-SDR</td></tr>
-  <tr><td>sdr_subghz</td><td>Sub-GHz analyzer using RTL-SDR + rtl_433 — decode 433/868 MHz ISM sensors, remotes, weather stations</td><td>RTL-SDR, rtl_433 (auto-installed)</td></tr>
-  <tr><td>sdr_suite</td><td>Full SDR radio suite — waterfall, spectrum, tuning, zoom, bookmarks, recording. FM/AM/SSB/CW demodulation</td><td>RTL-SDR</td></tr>
-  <tr><td>sdr_replay</td><td>SDR capture & replay — record IQ samples and replay via rpitx</td><td>RTL-SDR, rpitx</td></tr>
-</table>
+| | |
+|---|---|
+| **Usage** | Full Sub-GHz suite: Read, Read RAW, Saved, Decode .sub, Freq Analyzer, Add Manually, Bruteforce, Radio Settings. 112+ protocols |
+| **Why** | Flipper Zero-level Sub-GHz capabilities on the CardputerZero |
+| **When** | Garage doors, gates, remotes, weather sensors, car key analysis |
+| **How** | CC1101 via SPI, hybrid TX engine (C native libgpiod + Python gpiod + FIFO streaming). Flipper .sub format save/load. Protocols: Princeton, CAME, Nice FLO, KeeLoq, Holtek, vehicle keys (Ford, Kia, Honda, PSA, VAG) |
+| **Config** | Requires Cap CC1101+NFC HAT |
+</details>
+
+<details align="center">
+<summary><b>cc1101_chat</b> — Sub-GHz text chat</summary>
+
+| | |
+|---|---|
+| **Usage** | Walkie-talkie-style text messaging over CC1101 at 868 MHz (2-FSK) |
+| **Why** | Off-grid communication without WiFi/cellular |
+| **When** | Field comms, CTF challenges, mesh networking experiments |
+| **How** | CC1101 packet mode with sync word + CRC. TCA8418 keyboard for typing |
+| **Config** | Requires Cap CC1101+NFC HAT. Two devices needed |
+</details>
+
+<details align="center">
+<summary><b>sdr_adsb</b> — ADS-B aircraft tracker</summary>
+
+| | |
+|---|---|
+| **Usage** | Track aircraft on 1090 MHz: callsign, altitude, speed, position, airline, route |
+| **Why** | Aviation monitoring, flight tracking, airspace awareness |
+| **When** | Plane spotting, security awareness of overhead traffic |
+| **How** | dump1090 for decoding (auto-built, V4 compatible), offline aircraft database for enrichment (registration, type, operator). WebUI radar map. AGC gain for both V4 and clone SDRs |
+| **Config** | Requires RTL-SDR dongle. `dump1090` auto-compiled on first use |
+</details>
+
+<details align="center">
+<summary><b>sdr_aprs</b> — APRS station tracker</summary>
+
+| | |
+|---|---|
+| **Usage** | Receive APRS packets on 144.800 MHz — decode callsigns, positions, telemetry |
+| **Why** | Monitor amateur radio APRS network, locate stations and repeaters |
+| **When** | Ham radio monitoring, emergency comms awareness |
+| **How** | RTL-SDR + direwolf (auto-installed) for packet decoding. LCD map with station positions and distance/bearing from observer |
+| **Config** | Requires RTL-SDR. `direwolf` auto-installed |
+</details>
+
+<details align="center">
+<summary><b>sdr_meteor</b> — Meteor M2 satellite receiver</summary>
+
+| | |
+|---|---|
+| **Usage** | Receive weather satellite images from space — predict passes, capture LRPT, decode images |
+| **Why** | Download real satellite imagery directly from orbiting weather satellites |
+| **When** | Satellite pass windows (predicted via SGP4/TLE). Best with clear sky view |
+| **How** | SGP4 pass prediction (auto-installs sgp4), RTL-SDR capture on 137.1/137.9 MHz, SatDump LRPT QPSK decoding. WebUI map with orbit tracks and capture footprint |
+| **Config** | Requires RTL-SDR. `sgp4` pip auto-installed. `satdump` recommended |
+</details>
+
+<details align="center">
+<summary><b>sdr_pocsag</b> — POCSAG/FLEX pager decoder</summary>
+
+| | |
+|---|---|
+| **Usage** | Decode pager messages on 466 MHz in real-time — POCSAG and FLEX protocols |
+| **Why** | Pager networks still carry hospital, emergency, and commercial messages in cleartext |
+| **When** | Passive radio monitoring (legal passive reception) |
+| **How** | rtl_fm piped to multimon-ng (both auto-installed). Frequency presets for common pager bands |
+| **Config** | Requires RTL-SDR. `multimon-ng` auto-installed |
+</details>
+
+<details align="center">
+<summary><b>sdr_scanner</b> — Multi-band radio scanner</summary>
+
+| | |
+|---|---|
+| **Usage** | Scan Airband (AM), Marine VHF, PMR446, FM Broadcast, Emergency — pauses on active signals |
+| **Why** | Listen to radio activity across multiple bands |
+| **When** | Radio monitoring, finding active frequencies |
+| **How** | rtl_fm with squelch-based signal detection. Band presets with AM/FM modes. Manual and scan modes |
+| **Config** | Requires RTL-SDR |
+</details>
+
+<details align="center">
+<summary><b>sdr_subghz</b> — Sub-GHz ISM analyzer (rtl_433)</summary>
+
+| | |
+|---|---|
+| **Usage** | Decode 200+ ISM protocols on 433/868 MHz: remotes, weather stations, doorbells, TPMS, home automation |
+| **Why** | Passive monitoring of all Sub-GHz activity in range using RTL-SDR |
+| **When** | Reconnaissance of wireless devices in an area |
+| **How** | rtl_433 protocol decoder (auto-installed). Live/Log/Raw/Stats views |
+| **Config** | Requires RTL-SDR. `rtl_433` auto-installed |
+</details>
+
+<details align="center">
+<summary><b>sdr_suite</b> — Full SDR radio suite</summary>
+
+| | |
+|---|---|
+| **Usage** | Waterfall display, FM/AM/SSB/CW demodulation, frequency scanner, band presets, IQ recording, bookmarks |
+| **Why** | General-purpose SDR receiver for exploration and analysis |
+| **When** | Signal hunting, frequency monitoring, radio experimentation |
+| **How** | RTL-SDR or SoapySDR backend. FFT waterfall on LCD. Configurable gain, bandwidth, demod mode |
+| **Config** | Requires RTL-SDR. Optional: `python3-soapysdr` for HackRF |
+</details>
+
+<details align="center">
+<summary><b>sdr_replay</b> — SDR capture and replay</summary>
+
+| | |
+|---|---|
+| **Usage** | Record raw IQ signals and replay via rpitx — Flipper-style capture/replay for ISM bands |
+| **Why** | Replay garage doors, gates, doorbells that use fixed codes |
+| **When** | Testing replay attack resilience of wireless devices |
+| **How** | RTL-SDR for capture (315/433/868/915 MHz), rpitx for TX replay via GPIO. Capture library browser |
+| **Config** | Requires RTL-SDR. Optional: `rpitx` for replay |
+</details>
 
 ---
 
-### 🤖 AI (5)
+### 🤖 AI Payloads
 
-AI payloads use on-device inference (TFLite, Whisper). No cloud required.
+<details align="center">
+<summary><b>birdnet</b> — BirdNET Live bird identification</summary>
 
-<table align="center">
-  <tr><th>Payload</th><th>Description</th><th>Extra Requirements</th></tr>
-  <tr><td>birdnet</td><td>BirdNET Live — real-time bird species identification from microphone audio using TFLite model (6K species). LCD display with confidence scores and species list</td><td>~120MB free RAM, mic</td></tr>
-  <tr><td>speech_to_text</td><td>Speech to text — real-time transcription using Whisper</td><td>mic</td></tr>
-  <tr><td>voice_journal</td><td>Voice journal — record and transcribe voice notes</td><td>mic</td></tr>
-  <tr><td>network_anomaly</td><td>Network anomaly detector — AI-based detection of unusual network patterns</td><td>—</td></tr>
-  <tr><td>object_detector</td><td>Object detector — real-time object detection from camera using TFLite</td><td>Camera (IMX219)</td></tr>
-</table>
+| | |
+|---|---|
+| **Usage** | Real-time bird species identification from microphone audio — 6000+ species, confidence scores, detection history |
+| **Why** | Identify birds by their songs and calls without expertise |
+| **When** | Outdoor sessions, nature walks, wildlife monitoring |
+| **How** | BirdNET TFLite FP16 model (auto-downloaded), ES8389 built-in mic, 3-second audio chunks at 48kHz. ~120MB RAM required |
+</details>
+
+<details align="center">
+<summary><b>speech_to_text</b> — Offline speech recognition</summary>
+
+| | |
+|---|---|
+| **Usage** | Real-time speech-to-text transcription from microphone using Vosk — supports multiple languages |
+| **Why** | Transcribe speech offline without cloud services |
+| **When** | Note-taking, accessibility, voice commands |
+| **How** | Vosk offline ASR engine with language model selection. Scrollable transcript with save to file |
+</details>
+
+<details align="center">
+<summary><b>voice_journal</b> — Voice-to-text journal</summary>
+
+| | |
+|---|---|
+| **Usage** | Record voice entries and auto-transcribe — browse, play, and read saved entries |
+| **Why** | Hands-free note taking and journaling |
+| **When** | Field notes, voice memos, daily journaling |
+| **How** | Records audio + runs Vosk transcription. Entries saved with timestamp, audio file, and text transcript |
+</details>
+
+<details align="center">
+<summary><b>network_anomaly</b> — ML-based network anomaly detector</summary>
+
+| | |
+|---|---|
+| **Usage** | Learn normal network traffic patterns, then alert on anomalies using Isolation Forest |
+| **Why** | Detect intrusions, exfiltration, or unusual network behavior without signatures |
+| **When** | Network security monitoring, IDS complement |
+| **How** | Captures traffic features (packet sizes, rates, ports), trains Isolation Forest model, flags outliers. Live/Alerts/Stats views |
+</details>
+
+<details align="center">
+<summary><b>object_detector</b> — Real-time object detection</summary>
+
+| | |
+|---|---|
+| **Usage** | Detect 90 object classes (persons, cars, animals, etc.) from camera feed using MobileNet SSD |
+| **Why** | Visual monitoring, security camera analysis, fun demos |
+| **When** | Physical security assessments, surveillance testing |
+| **How** | MobileNet SSD TFLite model, IMX219 camera, adjustable confidence threshold. Screenshot with bounding boxes |
+| **Config** | Requires IMX219 camera module |
+</details>
 
