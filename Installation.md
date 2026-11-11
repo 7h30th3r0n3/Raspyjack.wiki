@@ -21,6 +21,10 @@ If you have a **M5Stack CardputerZero**, RaspyJack is published on the official 
 
 The store build ships the full toolkit and runs its own first-boot provisioning (extra packages, drivers) with an on-screen progress feed, so the first launch after install takes a few minutes before the menu appears. Updates are delivered through the store too: when a new version is published, the App Store offers the upgrade.
 
+### Prefer a manual install on CardputerZero?
+
+The App Store is the easy path, but you can still install **from scratch** on the CardputerZero if you want (for example to run the latest `git` HEAD instead of the published release, or for development). The device already ships with Debian, so **skip Part 1** (no OS flashing needed) and go straight to [Part 2: Install RaspyJack](#-part-2-install-raspyjack). Open a terminal on the device or connect over SSH, then run the same `git clone` + `install_raspyjack.sh` steps as on a Raspberry Pi.
+
 > The App Store path is **CardputerZero only**. On a Raspberry Pi, use the manual install below.
 
 ---
