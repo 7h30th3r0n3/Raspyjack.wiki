@@ -13,7 +13,7 @@ Tested hardware that extends RaspyJack capabilities. These are affiliate links �
 | **Waveshare 1.3" LCD HAT** | SPI TFT ST7789 240x240 + joystick + 3 buttons | [AliExpress](https://s.click.aliexpress.com/e/_c3j1Wy4N) |
 | **RPI 0W + Ethernet/USB HUB HAT** | 3 USB + 1 Ethernet | [AliExpress](https://s.click.aliexpress.com/e/_oDK0eYc) |
 | **Alternative: Dual Ethernet/USB HUB HAT** | 2 USB + 2 Ethernet | [AliExpress](https://s.click.aliexpress.com/e/_oCX3pUA) |
-| **M5Stack CardputerZero** | All-in-one — Pi CM0 + keyboard + LCD + battery | [M5Stack](https://shop.m5stack.com/products/m5stack-cardputer-zero?ref=7h30th3r0n3) |
+| **M5Stack CardputerZero** | All-in-one — Pi CM0 + keyboard + LCD + battery. **One-tap install from the CardputerZero App Store (share code `RJAK`)** | [M5Stack](https://shop.m5stack.com/products/m5stack-cardputer-zero?ref=7h30th3r0n3) |
 | **Raspberry Pi 3B+** | Alternative — Quad-core 1 GHz | [AliExpress](https://s.click.aliexpress.com/e/_c4k1RESn) |
 | **Raspberry Pi 4B** | Alternative — Quad-core 1.5 GHz, 4GB | [AliExpress](https://s.click.aliexpress.com/e/_oFOHQdm) |
 

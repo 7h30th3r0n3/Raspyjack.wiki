@@ -8,9 +8,12 @@
   <img src="https://img.shields.io/badge/platform-Raspberry%20Pi-red?style=flat-square&logo=raspberry-pi">
   <img src="https://img.shields.io/badge/usage-educational%20only-blue?style=flat-square">
   <img src="https://img.shields.io/badge/code-python3-yellow?style=flat-square&logo=python">
+  <img src="https://img.shields.io/badge/CardputerZero-App%20Store%20%E2%86%92%20RJAK-00ccff?style=flat-square">
 </p>
 
 Small **offensive network toolkit** for Raspberry Pi + Waveshare 1.44" LCD HAT.
+
+> 🏪 **New: one-tap install on CardputerZero.** RaspyJack is now on the official **CardputerZero App Store** (share code **`RJAK`**). On a CardputerZero, just open the App Store and tap Install, no flashing or terminal. See [Installation](Installation#-cardputerzero-app-store-one-tap).
 
 > <i>Disclaimer</i>: RaspyJack is for educational and authorized testing only. Any use on networks or systems without explicit permission is illegal. The author is not responsible for misuse.
 

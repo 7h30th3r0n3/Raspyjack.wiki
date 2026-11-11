@@ -4,6 +4,25 @@
 
 </div>
 
+> **Which path do I follow?**
+> - **M5Stack CardputerZero** → use the [App Store (one-tap)](#-cardputerzero-app-store-one-tap) just below. No flashing, no terminal.
+> - **Raspberry Pi (Zero 2 W / 3B+ / 4B)** → follow [Part 1](#-part-1-setup-os-raspberry-pi-imager) onward for the manual install.
+
+---
+
+## 🏪 CardputerZero App Store (one-tap)
+
+If you have a **M5Stack CardputerZero**, RaspyJack is published on the official **CardputerZero App Store** and installs in one tap. Nothing to flash, no SSH, no git.
+
+1. Power on the CardputerZero and connect it to Wi-Fi.
+2. Open the **App Store** from the launcher.
+3. Search for **RaspyJack** (or enter the share code **`RJAK`**), then tap **Install**.
+4. Wait for the install to finish, then launch RaspyJack from the apps list.
+
+The store build ships the full toolkit and runs its own first-boot provisioning (extra packages, drivers) with an on-screen progress feed, so the first launch after install takes a few minutes before the menu appears. Updates are delivered through the store too: when a new version is published, the App Store offers the upgrade.
+
+> The App Store path is **CardputerZero only**. On a Raspberry Pi, use the manual install below.
+
 ---
 
 ## 🧱 Part 1: Setup OS (Raspberry Pi Imager)
