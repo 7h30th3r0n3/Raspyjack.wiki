@@ -12,9 +12,23 @@
   <tr><td>UP / DOWN</td><td>Navigate</td></tr>
   <tr><td>RIGHT or OK</td><td>Enter / Validate</td></tr>
   <tr><td>LEFT or BACK</td><td>Back</td></tr>
-  <tr><td>KEY1 (Q)</td><td>Toggle view mode / extra action</td></tr>
+  <tr><td>KEY1</td><td>Toggle view mode / extra action</td></tr>
+  <tr><td>KEY2</td><td>Secondary action (varies)</td></tr>
   <tr><td>KEY3</td><td>Exit payloads / back in tools</td></tr>
 </table>
+
+### ⌨️ On the M5Stack CardputerZero
+
+The CardputerZero has a keyboard instead of physical GPIO buttons, so the three function buttons are mapped to keys:
+
+<table>
+  <tr><th>Button</th><th>CardputerZero key</th></tr>
+  <tr><td>KEY1</td><td>Space</td></tr>
+  <tr><td>KEY2</td><td>Tab</td></tr>
+  <tr><td>KEY3</td><td>Esc</td></tr>
+</table>
+
+Navigation (UP / DOWN / LEFT / RIGHT) and OK use the arrow keys and Enter.
 
 
 ---
