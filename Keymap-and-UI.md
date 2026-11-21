@@ -8,13 +8,13 @@
 
 ## 🎮 Keymap
 <table>
-  <tr><th>Key</th><th>Action</th></tr>
-  <tr><td>UP / DOWN</td><td>Navigate</td></tr>
-  <tr><td>RIGHT or OK</td><td>Enter / Validate</td></tr>
-  <tr><td>LEFT or BACK</td><td>Back</td></tr>
-  <tr><td>KEY1</td><td>Toggle view mode / extra action</td></tr>
-  <tr><td>KEY2</td><td>Secondary action (varies)</td></tr>
-  <tr><td>KEY3</td><td>Exit payloads / back in tools</td></tr>
+  <tr><th>Key</th><th>Action</th><th>CardputerZero key</th></tr>
+  <tr><td>UP / DOWN</td><td>Navigate</td><td>Arrow keys</td></tr>
+  <tr><td>RIGHT or OK</td><td>Enter / Validate</td><td>→ / Enter</td></tr>
+  <tr><td>LEFT or BACK</td><td>Back</td><td>←</td></tr>
+  <tr><td><strong>KEY1</strong></td><td>Toggle view mode / extra action</td><td><strong>Space</strong></td></tr>
+  <tr><td><strong>KEY2</strong></td><td>Secondary action (varies)</td><td><strong>Tab</strong></td></tr>
+  <tr><td><strong>KEY3</strong></td><td>Exit payloads / back in tools</td><td><strong>Esc</strong></td></tr>
 </table>
 
 ### ⌨️ On the M5Stack CardputerZero
