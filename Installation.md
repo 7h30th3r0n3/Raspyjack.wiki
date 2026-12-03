@@ -109,8 +109,7 @@ Run as root (RaspyJack expects `/root/Raspyjack`).
 sudo apt install git
 sudo su
 cd /root
-git clone https://github.com/7h30th3r0n3/raspyjack.git
-mv raspyjack Raspyjack
+git clone https://github.com/7h30th3r0n3/raspyjack.git Raspyjack
 cd Raspyjack
 chmod +x install_raspyjack.sh
 sudo ./install_raspyjack.sh
@@ -134,8 +133,7 @@ Note: depending on how the repo is downloaded, the folder name can differ. Make 
 sudo su
 cd /root
 rm -rf Raspyjack
-git clone https://github.com/7h30th3r0n3/raspyjack.git
-mv raspyjack Raspyjack
+git clone https://github.com/7h30th3r0n3/raspyjack.git Raspyjack
 sudo reboot
 ```
 
